@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mangalpur — Sound Cue Sheet &amp; Audio Preview</title>
+  <style>
+    :root { --bg:#0f1115; --panel:#161922; --panel-2:#1d212d; --border:#2a3040; --text:#e6e4de; --muted:#9aa0ae; --accent:#e0b36b; --shard:#79c7e3; --danger:#d95c5c; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+    header { background:var(--panel); border-bottom:1px solid var(--border); padding:14px 24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; position:sticky; top:0; z-index:10; }
+    header h1 { font-size:16px; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent); }
+    nav { display:flex; gap:14px; font-size:13px; flex-wrap:wrap; }
+    nav a { color:var(--muted); text-decoration:none; }
+    nav a:hover { color:var(--accent); }
+    main { max-width:1000px; margin:0 auto; padding:28px 20px 60px; display:flex; flex-direction:column; gap:24px; }
+    section { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:22px; }
+    h2 { font-size:17px; color:var(--accent); margin-bottom:12px; border-bottom:1px solid var(--border); padding-bottom:8px; }
+    .pads { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px; }
+    button.pad {
+      background:var(--panel-2); border:1px solid var(--border); border-radius:8px; padding:14px; color:var(--text);
+      text-align:left; cursor:pointer; transition:0.15s;
+    }
+    button.pad:hover { border-color:var(--accent); background:#25211a; }
+    button.pad strong { display:block; color:var(--accent); font-size:14px; margin-bottom:4px; }
+    button.pad small { color:var(--muted); font-size:12px; }
+    table { width:100%; border-collapse:collapse; font-size:13px; }
+    th, td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--border); vertical-align:top; }
+    th { color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:0.06em; }
+    .badge { font-size:11px; padding:2px 6px; border-radius:4px; background:var(--panel-2); color:var(--shard); border:1px solid var(--border); }
+    .badge.silent { color:var(--danger); border-color:#592a2e; background:#2b1619; }
+    .caption { color:#9ec1e6; font-style:italic; font-size:12px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Mangalpur · Sound Cue Sheet &amp; Synth Preview</h1>
+    <nav>
+      <a href="/">Story Room</a>
+      <a href="/map.html">2D Map</a>
+      <a href="/bible.html">Story Bible</a>
+      <a href="/scripts.html">Scripts</a>
+      <a href="/sidemissions.html">Side Missions</a>
+      <a href="/design.html">Design Doc</a>
+      <a href="/play.html">Play Demo</a>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2>Interactive Web Audio Preview (Click to Listen — Offline Synth)</h2>
+      <div class="pads">
+        <button class="pad" onclick="playLullaby(true)">
+          <strong>Meera's Lullaby (Full 4 Notes)</strong>
+          <small>Warm piano tones — ends on the real marked 4th key (Day 4 / Ending C).</small>
+        </button>
+        <button class="pad" onclick="playLullaby(false)">
+          <strong>Mimic Fragment (3 Notes + Cutoff)</strong>
+          <small>Slightly flat, cuts off abruptly before the 4th note (Spike 3 · 4:09 AM).</small>
+        </button>
+        <button class="pad" onclick="playBell(false)">
+          <strong>Temple Brass Bell (Normal)</strong>
+          <small>Low clear pitch matching Meera's 4th piano key (Day 7 Gate / J5).</small>
+        </button>
+        <button class="pad" onclick="playBell(true)">
+          <strong>Temple Brass Bell (Off-Pitch)</strong>
+          <small>Subtle flat harmonic tail heard from the school (Day 8 Afternoon).</small>
+        </button>
+        <button class="pad" onclick="playDrip()">
+          <strong>Bathroom / Trough Drip</strong>
+          <small>Restrained single water drop (Home &amp; Rainwater Trough motif).</small>
+        </button>
+        <button class="pad" onclick="playBolt()">
+          <strong>Metal Bolt Slide</strong>
+          <small>Low physical scrape waking Anjali before Night 5 road loop.</small>
+        </button>
+      </div>
+    </section>
+
+    <section>
+      <h2>Chapter 2 — 12-Zone Sound Cue &amp; Prop Summary</h2>
+      <table>
+        <thead><tr><th>Zone</th><th>Ambient Bed</th><th>Key One-Shot / Subtitle</th><th>Canonical Prop Check</th></tr></thead>
+        <tbody>
+          <tr><td>1. Village Square</td><td>Open dry wind</td><td class="caption">[Dry leaves slide across stone.]</td><td>12-yr newspaper, bare footprints</td></tr>
+          <tr><td>2. Hand Pump</td><td>Square wind</td><td class="caption">[Pump handle creaks; water splashes.]</td><td>1 mechanical pump (no power)</td></tr>
+          <tr><td>3. Panchayat Room</td><td>Muffled wind</td><td class="caption">[Small footsteps stop outside.]</td><td>Bench chalk scratch, working latch</td></tr>
+          <tr><td>4. Village Shop</td><td>Interior stillness</td><td class="caption">[Ledger pages rasp softly.]</td><td>Clock stopped 6:12, dated tins, ledger</td></tr>
+          <tr><td>5. Bus-Ticket Booth</td><td>Peeling paint breeze</td><td class="caption">[Tin latch scrapes dry metal.]</td><td>Parcel dispatch ledger</td></tr>
+          <tr><td>6. Village Tea Stall</td><td>Dry rattle</td><td class="caption">[The shutter catches with a hollow clang.]</td><td>Empty diary box, tin w/ corner, confession, <strong>Shard #5</strong> (J3)</td></tr>
+          <tr><td>7. Temple Gate &amp; Trough</td><td>Courtyard sky wind</td><td class="caption">[A heavy brass bell rings once.]</td><td>False diary (niche), <strong>Shard #1</strong> + ribbon (tray), trough (J5)</td></tr>
+          <tr><td>8. Temple Store Room</td><td>Enclosed dust tone</td><td class="caption">[Two soft taps against cracked wood.]</td><td>Padlock (well key), <strong>Shard #2</strong>, torn sheet (J1)</td></tr>
+          <tr><td>9. Abandoned School</td><td>Corridor breeze</td><td class="caption">[A loose window latch knocks twice.]</td><td><strong>Shard #3</strong>, Sparrow (SM4), class photo, letter (J2)</td></tr>
+          <tr><td>10. Empty Houses 1–3</td><td>3 distinct room tones</td><td class="caption">[A rusted latch gives way.]</td><td>3 separate shells; H3 holds Asha partial index</td></tr>
+          <tr><td>11. Bamboo Bend &amp; Meera's House</td><td>Uneven dry leaf clicks</td><td><span class="badge silent">J4: STRICTLY SILENT</span></td><td>Bamboo Bend = J4; House = scarf + map + <strong>Shard #4</strong></td></tr>
+          <tr><td>12. Caretaker's Marker &amp; Red X</td><td>Grass wind / stillness</td><td class="caption">[Folded wax paper crinkles.]</td><td>Marker tin (Asha note); Red X = 4 dents, 0 shards</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Global One-Of-Each Prop Lock</h2>
+      <p style="font-size:13px;color:#cfd3dd;">
+        <strong>Mirror Shards:</strong> exactly 5 (#1 tray, #2 store room, #3 school drawer, #4 Meera's house, #5 tea-stall tin).<br/>
+        <strong>Original Diary Box:</strong> exactly 1, <em>empty</em>, behind tea-stall counter.<br/>
+        <strong>False Diary:</strong> exactly 1, red-cloth wrapped in temple niche.<br/>
+        <strong>Missing Wooden Corner:</strong> exactly 1, inside tea-stall tin.<br/>
+        <strong>Asha Proof:</strong> exactly 2 sources (House 3 partial index + Marker tin dated note).<br/>
+        <strong>Meera's Yellow Scarf:</strong> exactly 1 (never shown in two places in the same shot).
+      </p>
+    </section>
+  </main>
+
+  <script>
+    const ctx = () => (window._actx = window._actx || new (window.AudioContext || window.webkitAudioContext)());
+    function tone(freq, start, dur, vol = 0.16, type = 'triangle') {
+      const c = ctx();
+      const o = c.createOscillator();
+      const g = c.createGain();
+      o.type = type; o.frequency.setValueAtTime(freq, c.currentTime + start);
+      g.gain.setValueAtTime(0.0001, c.currentTime + start);
+      g.gain.exponentialRampToValueAtTime(vol, c.currentTime + start + 0.03);
+      g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + start + dur);
+      o.connect(g).connect(c.destination);
+      o.start(c.currentTime + start);
+      o.stop(c.currentTime + start + dur + 0.05);
+    }
+    function playLullaby(full) {
+      tone(329.6, 0.0, 0.65, 0.14); // E4
+      tone(293.7, 0.55, 0.65, 0.14); // D4
+      tone(full ? 261.6 : 254.0, 1.1, full ? 0.65 : 0.45, full ? 0.14 : 0.11); // C4 or slightly flat
+      if (full) tone(220.0, 1.75, 1.4, 0.16); // A3 warm finish
+    }
+    function playBell(offPitch) {
+      const base = offPitch ? 211.0 : 220.0;
+      tone(base, 0.0, 3.2, 0.16, 'sine');
+      tone(base * 2.02, 0.0, 2.0, 0.06, 'sine');
+      tone(base * 3.01, 0.0, 1.1, 0.03, 'triangle');
+    }
+    function playDrip() {
+      const c = ctx();
+      const o = c.createOscillator(), g = c.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(920, c.currentTime);
+      o.frequency.exponentialRampToValueAtTime(420, c.currentTime + 0.09);
+      g.gain.setValueAtTime(0.001, c.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.12, c.currentTime + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + 0.18);
+      o.connect(g).connect(c.destination);
+      o.start(); o.stop(c.currentTime + 0.2);
+    }
+    function playBolt() {
+      const c = ctx();
+      const buf = c.createBuffer(1, c.sampleRate * 0.35, c.sampleRate);
+      const d = buf.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (c.sampleRate * 0.18));
+      const src = c.createBufferSource(); src.buffer = buf;
+      const f = c.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 640; f.Q.value = 2.4;
+      const g = c.createGain(); g.gain.value = 0.25;
+      src.connect(f).connect(g).connect(c.destination);
+      src.start();
+    }
+  </script>
+</body>
+</html>
