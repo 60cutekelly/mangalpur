@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mangalpur — Story Bible & Production Guide</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --panel: #161922;
+      --panel-2: #1d212d;
+      --border: #2a3040;
+      --text: #e6e4de;
+      --muted: #9aa0ae;
+      --accent: #e0b36b;
+      --danger: #d95c5c;
+      --shard: #79c7e3;
+      --mission: #79c993;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    header h1 { font-size: 16px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+    nav { display: flex; gap: 14px; font-size: 13px; }
+    nav a { color: var(--muted); text-decoration: none; }
+    nav a:hover { color: var(--accent); }
+    main { max-width: 1040px; margin: 0 auto; padding: 28px 20px 60px; display: flex; flex-direction: column; gap: 28px; }
+    section { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 22px; }
+    section h2 { font-size: 18px; color: var(--accent); margin-bottom: 14px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .card { background: var(--panel-2); border: 1px solid var(--border); border-radius: 8px; padding: 14px; }
+    .card h3 { font-size: 15px; color: var(--text); margin-bottom: 4px; }
+    .meta { font-size: 11px; color: var(--shard); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 8px; }
+    .card p, .card li { font-size: 13px; color: #cfd3dd; }
+    ul { padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; }
+    .tag { display: inline-block; padding: 2px 7px; border-radius: 4px; font-size: 11px; font-weight: 600; background: #262c3d; color: var(--mission); }
+    .tag.warn { background: #381e22; color: var(--danger); }
+    .tag.shard { background: #162e3a; color: var(--shard); }
+    footer { text-align: center; font-size: 12px; color: var(--muted); padding: 18px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Mangalpur · Story Bible &amp; Production Hub</h1>
+    <nav>
+      <a href="/">Story Room</a>
+      <a href="/map.html">2D Top-View Map</a>
+      <a href="#characters">Characters</a>
+      <a href="#timeline">Timeline</a>
+      <a href="#assets">Assets &amp; Audio</a>
+      <a href="#scares">Jump Scares</a>
+      <a href="#endings">Endings</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="characters">
+      <h2>1. Canonical Characters</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Anjali</h3>
+          <div class="meta">24 · Protagonist · Bookkeeper / Archivist</div>
+          <p>Practical and observant. Keeps neat receipts, checks meters, draws chalk lines, and builds the 3-column Evidence Folder. Flaw: delays asking for help because she feels she should carry grief alone.</p>
+        </div>
+        <div class="card">
+          <h3>Meera</h3>
+          <div class="meta">~46 at death · Mother · Former School Helper</div>
+          <p>Worked at Mangalpur's school 12 years ago. Practical, never a mystic. Interrupted the final stage after Naina was trapped and removed the cracked frame on the 6:00 AM bus. Her black shadow is purely protective and wears her yellow scarf.</p>
+        </div>
+        <div class="card">
+          <h3>Naina</h3>
+          <div class="meta">10 (12 yrs ago) · Trapped Victim</div>
+          <p>Quiet student with a blue school ribbon and a carved wooden sparrow. Went down Old Temple Lane looking for her mother and followed the false diary. Exhausted and trapped inside the glass — never evil.</p>
+        </div>
+        <div class="card">
+          <h3>Asha</h3>
+          <div class="meta">~8 (~30 yrs ago) · Caretaker's Daughter</div>
+          <p>Died of an ordinary illness (not a curse, not the mirror). Remembered via two separate sources: House 3's partial register index (name + date) and the sealed marker note (family link + illness).</p>
+        </div>
+        <div class="card">
+          <h3>The Caretaker</h3>
+          <div class="meta">~34 / ~52 / ~64 · Grounds &amp; Repairs (Not a Priest)</div>
+          <p>Grieving father who wrote the false diary ~29 years ago wishing Asha could return. After Naina vanished 12 years ago, he wrote a dated confession and gave the missing wooden corner to the unnamed temple helper.</p>
+        </div>
+        <div class="card">
+          <h3>Kavya</h3>
+          <div class="meta">24 · Trusted Friend (Outside the Loop)</div>
+          <p>School friend living in town. Warm, practical, ordinary support. Never teleports or knows landmarks Anjali has not shared. Flaw: sometimes focuses on proof when Anjali needs comfort first.</p>
+        </div>
+        <div class="card">
+          <h3>Mohan</h3>
+          <div class="meta">Late 40s–Early 50s · Thief-Market Seller</div>
+          <p>Ordinary second-hand dealer who bought the cracked mirror in a mixed riverbank salvage lot. Wrapped it in red cloth to stop dust and glass flakes. Careless, not evil. Holds the lot receipt for Side Mission 1.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="timeline">
+      <h2>2. Locked Timeline (Every Record Matches)</h2>
+      <table>
+        <thead><tr><th>When</th><th>Event</th><th>Physical Proof</th></tr></thead>
+        <tbody>
+          <tr><td><strong>~30 years ago</strong></td><td>Asha (~8) dies of an ordinary illness.</td><td>House 3 partial register index + Marker tin note.</td></tr>
+          <tr><td><strong>~29 years ago</strong></td><td>Caretaker writes the false diary in grief; gives box to helper.</td><td>False diary (temple niche) vs. matching ink in confession.</td></tr>
+          <tr><td><strong>12 years ago</strong></td><td>Naina (10) trapped in mirror before completion. Meera interrupts, removes cracked frame on 6:00 AM bus, dumps past river bridge. Helper hides corner + original empty diary box behind tea-stall counter.</td><td>School register, class photo, shop ledger, headman's letter, bus-booth parcel log, 12-yr newspaper.</td></tr>
+          <tr><td><strong>Years later</strong></td><td>Riverbank salvage lot recovers cracked frame (large sheets intact); Mohan buys &amp; wraps in red cloth.</td><td>Mohan's carbon-copy salvage receipt (SM1).</td></tr>
+          <tr><td><strong>Present (Days 1–6)</strong></td><td>Anjali buys mirror, experiences lag, chalk, voice note, water bill, night loop, study cabinet, census copy, mirror shatter into 5 shards.</td><td>Hallway frame revealing <em>"MANGALPUR — OLD TEMPLE LANE"</em>.</td></tr>
+          <tr><td><strong>Present (Days 7–9)</strong></td><td>Anjali travels to Mangalpur, collects 5 shards as evidence, completes optional side missions, faces Red X trust choice.</td><td>3-column Evidence Folder + Sunrise Epilogue.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="assets">
+      <h2>3. Free / CC0 Assets, Props &amp; Audio Checklist</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Textures &amp; Lighting (CC0)</h3>
+          <ul>
+            <li><strong>Sources:</strong> Poly Haven, ambientCG (verify license text per pack).</li>
+            <li><strong>Ch 1:</strong> Cracked plaster, terrazzo tile, dark teak wood, dusty glass + reflection-lag shader.</li>
+            <li><strong>Ch 2:</strong> Sun-bleached brick, temple limestone, chipped blue paint + drip decal, rusted tin, dirt &amp; moss.</li>
+            <li><strong>Fairness:</strong> All clues visible at low graphics/fog; no flashing; subtitles for every sound cue.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Hero &amp; Side-Mission Props</h3>
+          <ul>
+            <li>Mirror + intact sheets + 5 shard meshes + carved corner + glued-paper back decal.</li>
+            <li>False diary (niche) &amp; original <em>empty</em> diary box (tea stall) — never duplicated.</li>
+            <li>SM1: carbon-copy receipt pad, lot stamp, twine. SM2: phone battery UI, power bank, notebook.</li>
+            <li>SM3: 3 distinct latches, dust props, House 3 index. SM4: chipped-wing wooden sparrow. SM5: brush, cloth, sealed tin, stone marker.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Location Audio Motifs</h3>
+          <ul>
+            <li><strong>Home:</strong> Ceiling fan hum, bathroom drip, door bolt slide.</li>
+            <li><strong>School:</strong> Window latch knock, dry paper rasp.</li>
+            <li><strong>Square:</strong> Mechanical hand pump creak, tin shutter rattle.</li>
+            <li><strong>Temple:</strong> Brass bell tail (normal + off-pitch), trough drip.</li>
+            <li><strong>Bamboo:</strong> Uneven dry leaf clicks. <strong>Shadow:</strong> completely silent.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="scares">
+      <h2>4. Planned Jump Scares (Chapter 2 — Cooldowns &amp; Restraint)</h2>
+      <table>
+        <thead><tr><th>ID</th><th>Location</th><th>Cue &amp; Action</th><th>Audio Rule</th></tr></thead>
+        <tbody>
+          <tr><td><span class="tag warn">J1</span></td><td>Temple Store Room (Day 8)</td><td>Kneeling for Shard #2; padlock swings; pale child hands press cracked door gap from outside.</td><td>Dead silence cutoff, one soft wood tap.</td></tr>
+          <tr><td><span class="tag warn">J2</span></td><td>School Corridor Window (Day 8 Dusk)</td><td>Torch flickers once; girl's face inches from glass matching Anjali's height, gone when steady.</td><td>Subtle torch hum + latch knock.</td></tr>
+          <tr><td><span class="tag warn">J3</span></td><td>Village Tea Stall (Day 9)</td><td>Prying shutter catches a bare ankle beside biscuit tin; raising torch shows overturned stool.</td><td>Shutter scrape / clang fake-out.</td></tr>
+          <tr><td><span class="tag warn">J4</span></td><td>Bamboo Bend (Act 4 Night)</td><td>Turning corner reveals Meera's tall shadow wearing yellow scarf, gently guiding Anjali right.</td><td><strong>Strictly silent</strong> (no boom, no monster voice).</td></tr>
+          <tr><td><span class="tag warn">J5</span></td><td>Rainwater Trough (Ending C)</td><td>Pale reflection surges upward when Anjali refuses the diary, collapsing back into flat water.</td><td>Single resonant brass bell crack.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="endings">
+      <h2>5. Four Action-Driven Endings</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>A — "The Promise" (Bad)</h3>
+          <div class="meta">Accept diary promise at Red X</div>
+          <p>Reflection freezes and stays behind at the Red X mouthing 3 notes. Kavya's unanswered call lights the abandoned phone.</p>
+        </div>
+        <div class="card">
+          <h3>B — "The Unfinished Escape"</h3>
+          <div class="meta">Refuse diary · Thin TRUTH / MERCY</div>
+          <p>Anjali escapes into daylight as the road opens, but Naina's fate remains uncertain and the evidence folder is incomplete.</p>
+        </div>
+        <div class="card">
+          <h3>C — "The Release" (True)</h3>
+          <div class="meta">Refuse + 2+ independent proofs + Naina recognized</div>
+          <p>Meera's scarf left as farewell. Crossing the boundary at sunrise brings Naina's quiet <em>"Thank you."</em> Side mirror blinks in sync.</p>
+        </div>
+        <div class="card">
+          <h3>D — "Two Names Remembered"</h3>
+          <div class="meta">Hidden · Ending C + House 3 + Marker + TRUST</div>
+          <p>Anjali &amp; Kavya deliver verified copies to the district office at sunrise, logging formal follow-up so both <strong>Naina</strong> and <strong>Asha</strong> are remembered.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>Mangalpur Story Bible · Served locally alongside <a href="/map.html" style="color:var(--accent)">map.html</a> &amp; <a href="/" style="color:var(--accent)">Story Room</a></footer>
+</body>
+</html>
