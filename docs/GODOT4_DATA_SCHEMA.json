@@ -1,0 +1,53 @@
+{
+  "project": "Mangalpur",
+  "version": "3.0",
+  "engineRecommendation": "Godot 4.x (GDScript, Compatibility renderer, desktop-first)",
+  "timeline": {
+    "ashaDeathYearsAgo": 30,
+    "falseDiaryWrittenYearsAgo": 29,
+    "nainaVanishedYearsAgo": 12,
+    "anjaliAge": 24,
+    "kavyaAge": 24
+  },
+  "locations": {
+    "chapter1": ["bedroom", "bathroom", "storeroom", "hallway_mirror", "piano_room", "kitchen_side_door", "blue_gate", "broken_streetlight_town_only", "corner_tea_stall", "thief_market_mohan", "main_road_stop"],
+    "chapter2": ["bus_junction", "chipped_blue_wall", "fallen_branch", "village_square", "hand_pump", "panchayat_waiting_room", "village_shop", "bus_ticket_booth", "village_tea_stall", "old_temple_gate", "temple_courtyard", "rainwater_trough", "temple_store_room", "dry_flooded_well", "caretaker_shelter", "abandoned_school", "school_office", "empty_house_1", "empty_house_2", "empty_house_3", "bamboo_bend", "meera_hidden_house", "caretaker_marker_asha", "red_x_outline"]
+  },
+  "shards": [
+    { "id": 1, "location": "temple_offering_tray", "memoryJob": "Red-cloth warning (separate from diary niche)" },
+    { "id": 2, "location": "temple_store_room", "memoryJob": "Naina hiding; warned not to answer her name" },
+    { "id": 3, "location": "school_teacher_drawer", "memoryJob": "Familiar voice calling from outside window" },
+    { "id": 4, "location": "meera_hidden_house", "memoryJob": "Meera interrupting final stage after Naina was trapped" },
+    { "id": 5, "location": "village_tea_stall_tin", "memoryJob": "Naina inside glass asking for release" }
+  ],
+  "jumpScares": [
+    { "id": "J1", "location": "temple_store_room", "audio": "silence_cutoff_plus_wood_tap", "silent": false },
+    { "id": "J2", "location": "school_corridor_window", "audio": "torch_flicker_latch_knock", "silent": false },
+    { "id": "J3", "location": "village_tea_stall", "audio": "shutter_scrape_clang_fakeout", "silent": false },
+    { "id": "J4", "location": "bamboo_bend", "audio": "NONE_STRICTLY_SILENT", "silent": true },
+    { "id": "J5", "location": "rainwater_trough", "audio": "single_brass_bell_strike", "silent": false }
+  ],
+  "sideMissions": [
+    { "id": "SM1", "title": "Mohan's Receipt", "chapter": 1, "flag": "TRUTH", "requiredForTrueEnding": false },
+    { "id": "SM2", "title": "Keep Someone Close", "chapter": 1, "flag": "TRUST", "requiredForTrueEnding": false },
+    { "id": "SM3", "title": "Empty Houses 1-3", "chapter": 2, "flag": "TRUTH", "requiredForTrueEnding": false, "unlocks": "asha_partial_index" },
+    { "id": "SM4", "title": "Naina's Sparrow", "chapter": 2, "flag": "MERCY", "requiredForTrueEnding": false },
+    { "id": "SM5", "title": "Caretaker's Marker", "chapter": 2, "flag": "TRUTH+MERCY", "requiredForTrueEnding": false, "unlocks": "asha_dated_note" }
+  ],
+  "endings": [
+    { "id": "A", "title": "The Promise", "type": "bad", "rule": "accept_diary_at_red_x" },
+    { "id": "B", "title": "The Unfinished Escape", "type": "bittersweet", "rule": "refuse_diary_and_low_truth_mercy" },
+    { "id": "C", "title": "The Release", "type": "true", "rule": "refuse_diary_and_two_independent_proofs_and_naina_understood" },
+    { "id": "D", "title": "Two Names Remembered", "type": "hidden_best", "rule": "ending_C_and_house3_asha_and_marker_asha_and_trust_shared" }
+  ],
+  "canonicalUniques": {
+    "mirrorShards": 5,
+    "originalEmptyDiaryBox": 1,
+    "falseDiary": 1,
+    "missingWoodenCorner": 1,
+    "meeraYellowScarf": 1,
+    "wellKey": 1,
+    "nainaSparrow": 1,
+    "blueRibbon": 1
+  }
+}

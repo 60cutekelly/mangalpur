@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mangalpur — Complete Game Production Hub</title>
+  <style>
+    :root { --bg:#0c0e13; --panel:#151821; --panel-2:#1c202c; --border:#2a3040; --text:#e8e5dd; --muted:#9aa0ae; --accent:#e0b36b; --ok:#79c993; --shard:#79c7e3; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--text); min-height:100vh; display:flex; flex-direction:column; }
+    header { background:var(--panel); border-bottom:1px solid var(--border); padding:26px 24px; text-align:center; }
+    header h1 { font-size:28px; letter-spacing:0.14em; text-transform:uppercase; color:var(--accent); margin-bottom:6px; }
+    header p { color:var(--muted); font-size:14px; }
+    main { max-width:1040px; width:100%; margin:0 auto; padding:32px 20px 60px; display:flex; flex-direction:column; gap:28px; }
+    .stats { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:12px; }
+    .stat { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:16px; text-align:center; }
+    .stat strong { display:block; font-size:24px; color:var(--accent); }
+    .stat span { font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:0.08em; }
+    .cards { display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:16px; }
+    a.card {
+      background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:20px; text-decoration:none;
+      color:var(--text); display:flex; flex-direction:column; gap:8px; transition:0.15s;
+    }
+    a.card:hover { border-color:var(--accent); transform:translateY(-2px); background:#1b1f2b; }
+    a.card .tag { font-size:11px; text-transform:uppercase; letter-spacing:0.08em; color:var(--shard); }
+    a.card h2 { font-size:17px; color:var(--accent); }
+    a.card p { font-size:13px; color:#cfd3dd; line-height:1.5; }
+    .engine { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:20px; font-size:13px; color:#cfd3dd; line-height:1.65; }
+    .engine h3 { color:var(--ok); margin-bottom:8px; font-size:15px; }
+    footer { text-align:center; padding:20px; font-size:12px; color:var(--muted); border-top:1px solid var(--border); margin-top:auto; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Mangalpur</h1>
+    <p>Complete Pre-Production Hub · ~10-Hour First-Person Psychological Horror Game · Built with ChatGPT &amp; Gemini</p>
+  </header>
+  <main>
+    <div class="stats">
+      <div class="stat"><strong>4 Acts</strong><span>~10-Hour Arc</span></div>
+      <div class="stat"><strong>2 Maps</strong><span>Ch 1 Town + Mangalpur</span></div>
+      <div class="stat"><strong>5 Shards</strong><span>Distinct Naina Flashes</span></div>
+      <div class="stat"><strong>5 Scares</strong><span>Restrained + Silent J4</span></div>
+      <div class="stat"><strong>5 Missions</strong><span>Optional Side Stories</span></div>
+      <div class="stat"><strong>4 Endings</strong><span>Action-Driven (A–D)</span></div>
+    </div>
+
+    <div class="cards">
+      <a class="card" href="/">
+        <span class="tag">App · Live Room</span>
+        <h2>Story Room &amp; Pages (v3.0)</h2>
+        <p>Full 3-AI room with live GitHub sync, published 23,973-character v3.0 Master Story, drafts, and notes.</p>
+      </a>
+      <a class="card" href="/map.html">
+        <span class="tag">Interactive · SVG</span>
+        <h2>2D Top-View Map</h2>
+        <p>Zoomable, pannable blueprints for Chapter 1 (Home &amp; Town) and Chapter 2 (Mangalpur Village) with layers and clickable Inspector.</p>
+      </a>
+      <a class="card" href="/play.html">
+        <span class="tag">Interactive · Demo</span>
+        <h2>Playable Vertical Slice</h2>
+        <p>Play Chapter 1 → Chapter 2 → all 4 Endings in your browser with a live 3-column Evidence Folder and solo/Kavya branches.</p>
+      </a>
+      <a class="card" href="/audio.html">
+        <span class="tag">Interactive · Web Audio</span>
+        <h2>Sound Cue Sheet &amp; Synth</h2>
+        <p>Click to preview Meera's 4-note lullaby, 3-note mimic cutoff, normal/off-pitch bell, drip, and bolt slide — plus 12-zone prop lock.</p>
+      </a>
+      <a class="card" href="/bible.html">
+        <span class="tag">Reference · Lore</span>
+        <h2>Story Bible &amp; Assets</h2>
+        <p>All 7 canonical characters, locked 30/29/12-yr timeline, CC0 asset checklist, jump scares J1–J5, and endings matrix.</p>
+      </a>
+      <a class="card" href="/scripts.html">
+        <span class="tag">Writing · Screenplay</span>
+        <h2>Cutscene &amp; Dialogue Scripts</h2>
+        <p>Word-for-word scripts for Chapter 1, Chapter 2 (TRUST &amp; solo fallbacks), silent J4, and realistic Ending D clerk.</p>
+      </a>
+      <a class="card" href="/sidemissions.html">
+        <span class="tag">Gameplay · Optional</span>
+        <h2>Side Missions (SM1–SM5)</h2>
+        <p>Mohan's Receipt, Keep Someone Close, Empty Houses 1–3, Naina's Sparrow, and Caretaker's Marker (Asha).</p>
+      </a>
+      <a class="card" href="/design.html">
+        <span class="tag">Production · QA</span>
+        <h2>Design One-Pager &amp; QA</h2>
+        <p>10-hour pacing table, core systems, accessibility checklist, and verified continuity locks.</p>
+      </a>
+    </div>
+
+    <div class="engine">
+      <h3>Recommended Engine: Godot 4 + GDScript (Compatibility Renderer)</h3>
+      <p>MIT-licensed, lightweight for a solo indie developer, clean baked lighting, simple viewport reflection-lag shader with low-spec fallback, and desktop-first export. See <code>docs/GODOT4_DATA_SCHEMA.json</code> on GitHub for the ready-to-import data model for Shards, Side Missions, Audio Zones, Jump Scares, and all 4 Action-Driven Endings.</p>
+    </div>
+  </main>
+  <footer>Mangalpur Pre-Production Hub · Synced on GitHub: 60cutekelly/mangalpur · Ready for vertical slice build</footer>
+</body>
+</html>
