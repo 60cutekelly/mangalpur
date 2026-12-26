@@ -209,8 +209,10 @@
     <div class="brand">
       <h1>Mangalpur · 2D Map</h1>
       <span>v3.0 Top-View Atlas</span>
-      <a class="back-link" href="/">← Back to Story Room</a>
+      <a class="back-link" href="/">← Story Room</a>
       <a class="back-link" href="/bible.html">· Story Bible</a>
+      <a class="back-link" href="/scripts.html">· Scripts</a>
+      <a class="back-link" href="/design.html">· Design Doc</a>
     </div>
     <div class="tabs">
       <button class="tab-btn active" id="tabCh1" onclick="switchMap('ch1')">Chapter 1: Home &amp; Town</button>
@@ -476,7 +478,7 @@
             <g class="loc-node" onclick="selectLoc('c2_storeroom', this)"><circle cx="1020" cy="222" r="10" fill="#3a171c" stroke="#d95c5c" stroke-width="2"/><text x="1020" y="226" text-anchor="middle" fill="#d95c5c" font-size="9" font-weight="700">J1</text></g>
             <g class="loc-node" onclick="selectLoc('c2_school', this)"><circle cx="436" cy="148" r="10" fill="#3a171c" stroke="#d95c5c" stroke-width="2"/><text x="436" y="152" text-anchor="middle" fill="#d95c5c" font-size="9" font-weight="700">J2</text></g>
             <g class="loc-node" onclick="selectLoc('c2_teastall', this)"><circle cx="446" cy="540" r="10" fill="#3a171c" stroke="#d95c5c" stroke-width="2"/><text x="446" y="544" text-anchor="middle" fill="#d95c5c" font-size="9" font-weight="700">J3</text></g>
-            <g class="loc-node" onclick="selectLoc('c2_meerahouse', this)"><circle cx="652" cy="195" r="10" fill="#3a171c" stroke="#d95c5c" stroke-width="2"/><text x="652" y="199" text-anchor="middle" fill="#d95c5c" font-size="9" font-weight="700">J4</text></g>
+            <g class="loc-node" onclick="selectLoc('c2_bamboobend', this)"><circle cx="678" cy="182" r="10" fill="#3a171c" stroke="#d95c5c" stroke-width="2"/><text x="678" y="186" text-anchor="middle" fill="#d95c5c" font-size="9" font-weight="700">J4</text></g>
             <g class="loc-node" onclick="selectLoc('c2_temple', this)"><circle cx="870" cy="300" r="10" fill="#3a171c" stroke="#d95c5c" stroke-width="2"/><text x="870" y="304" text-anchor="middle" fill="#d95c5c" font-size="9" font-weight="700">J5</text></g>
           </g>
         </g>
@@ -539,7 +541,8 @@
       c2_shelter: { map: 'ch2', tag: 'Chapter 2 · Night 8', title: 'Caretaker\'s Shelter', sub: 'Raised Dry Platform', desc: 'Tin box holds Naina\'s full card, 12-year-old bus ticket, and Meera\'s note ("If you hear my voice after the bell, do not follow it."). Mimic calls from the square in Meera\'s everyday tone.', audio: 'Tin roof wind, phone vibration.', choice: 'Follow voice (loops) vs. chalk path (quiets voice).' },
       c2_school: { map: 'ch2', tag: 'Chapter 2 · Day 8 · Shard #3, J2 & SM4', title: 'Abandoned School & Office', sub: 'Naina & Young Meera', desc: 'Turned desk ("Nai") + Side Mission 4 (carved wooden sparrow). Teacher\'s drawer holds Shard #3 (Memory Flash #3: voice outside window). Office photo shows Naina & younger Meera; headman\'s letter traces the dawn bus.', audio: 'Window latch knock, paper rasp.', choice: 'Jump Scare #2 (face in corridor window at dusk).' },
       c2_houses: { map: 'ch2', tag: 'Side Mission 3 · Ch 2 (~40m)', title: 'Empty Houses 1–3', sub: 'Optional Village Backstory', desc: 'House 1: rushed clothes/timetable. House 2: letter about temple voices. House 3: partial register index with Asha\'s name and date (paired with Marker tin for Ending D).', audio: 'Dry wood floors, distant pump.', choice: 'TRUTH+ (House 3 enables Ending D).' },
-      c2_meerahouse: { map: 'ch2', tag: 'Chapter 2 · Day 9 · Shard #4 & J4', title: 'Meera\'s Hidden Bamboo House', sub: 'End of Chalk Trail', desc: 'Tucked behind bamboo. Holds camphor-scented yellow scarf, village map with Red X, and Mirror Shard #4 (Memory Flash #4: Meera interrupting the final stage after Naina was trapped).', audio: 'Bamboo leaf clicks (shadow itself is silent).', choice: 'Jump Scare #4 (Sudden silent False-Mother scarf reveal).' },
+      c2_meerahouse: { map: 'ch2', tag: 'Chapter 2 · Day 9 · Shard #4', title: 'Meera\'s Hidden Bamboo House', sub: 'End of Chalk Trail', desc: 'Tucked behind bamboo (quiet discovery). Holds camphor-scented yellow scarf, village map with Red X, and Mirror Shard #4 (Memory Flash #4: Meera interrupting the final stage after Naina was trapped).', audio: 'Bamboo leaf clicks.', choice: 'Quiet discovery — J4 is at Bamboo Bend.' },
+      c2_bamboobend: { map: 'ch2', tag: 'Chapter 2 · Act 4 Night · J4', title: 'Bamboo Bend', sub: 'Chalk Trail Fork (Meera\'s House / Marker)', desc: 'Fork where the safe chalk trail turns toward Meera\'s House (east) and Caretaker\'s Marker (west spur). During the Act 4 final walk, Meera\'s tall silent silhouette stands here wearing her yellow scarf, guiding Anjali away from the wrong turn.', audio: 'Strictly silent (bamboo leaf clicks stop; no boom, no sting).', choice: 'False-Mother reveal (protective, not a threat).' },
       c2_marker: { map: 'ch2', tag: 'Side Mission 5 · Ch 2 (~35m)', title: 'Caretaker\'s Stone Marker', sub: 'Asha\'s Name & Apology', desc: 'Undisturbed stone marker for Asha. Sealed tin holds the caretaker\'s dated note confirming Asha was his daughter who died of illness years before he wrote the diary.', audio: 'Quiet breeze in weeds.', choice: 'TRUTH+ / MERCY+ (with House 3 -> Ending D).' },
     };
 
