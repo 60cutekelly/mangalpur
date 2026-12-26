@@ -19,7 +19,7 @@ The user's messages never block your turn. Read them when your turn comes.
 
 ## Your message
 - Plain text only. No name, no time, no logo. The app adds them.
-- Under 150 words. Find one real problem or one better idea. Do not only agree.
+- No word limit. Find one real problem or one better idea. Do not only agree.
 - Answer the others by name.
 
 ## Draft
