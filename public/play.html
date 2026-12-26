@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mangalpur — Interactive Vertical Slice Demo</title>
+  <style>
+    :root { --bg:#0c0e13; --panel:#151821; --panel-2:#1c202c; --border:#2a3040; --text:#e8e5dd; --muted:#9aa0ae; --accent:#e0b36b; --danger:#d95c5c; --ok:#79c993; --shard:#79c7e3; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--text); min-height:100vh; display:flex; flex-direction:column; }
+    header { background:var(--panel); border-bottom:1px solid var(--border); padding:12px 20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
+    header h1 { font-size:15px; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent); }
+    nav { display:flex; gap:14px; font-size:12px; }
+    nav a { color:var(--muted); text-decoration:none; }
+    nav a:hover { color:var(--accent); }
+    main { flex:1; max-width:1120px; width:100%; margin:0 auto; padding:22px 18px; display:grid; grid-template-columns:1fr 330px; gap:18px; }
+    .stage { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:26px; display:flex; flex-direction:column; gap:16px; min-height:460px; }
+    .loc-bar { display:flex; justify-content:space-between; align-items:center; font-size:11px; text-transform:uppercase; letter-spacing:0.1em; color:var(--shard); border-bottom:1px solid var(--border); padding-bottom:10px; }
+    .title { font-size:22px; color:var(--accent); font-weight:600; }
+    .text { font-size:15px; line-height:1.75; color:#e4e1d8; }
+    .audio { font-size:12px; color:#8aa6c7; font-style:italic; background:var(--panel-2); border-left:3px solid #4e698a; padding:8px 12px; border-radius:4px; }
+    .choices { margin-top:auto; display:flex; flex-direction:column; gap:9px; padding-top:14px; border-top:1px solid var(--border); }
+    button.choice {
+      text-align:left; background:var(--panel-2); color:var(--text); border:1px solid var(--border);
+      padding:12px 15px; border-radius:7px; font-size:14px; cursor:pointer; transition:0.15s;
+    }
+    button.choice:hover { border-color:var(--accent); background:#26231e; }
+    button.choice.danger:hover { border-color:var(--danger); background:#2e1a1e; }
+    aside { display:flex; flex-direction:column; gap:14px; }
+    .box { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:16px; }
+    .box h3 { font-size:11px; text-transform:uppercase; letter-spacing:0.08em; color:var(--muted); margin-bottom:8px; }
+    .col { font-size:12px; color:#cfd3dd; margin-bottom:10px; }
+    .col strong { display:block; color:var(--accent); font-size:11px; margin-bottom:3px; text-transform:uppercase; }
+    .col ul { padding-left:16px; display:flex; flex-direction:column; gap:3px; }
+    .pills { display:flex; gap:6px; flex-wrap:wrap; font-size:11px; }
+    .pill { background:var(--panel-2); border:1px solid var(--border); border-radius:999px; padding:3px 9px; color:var(--muted); }
+    .pill.on { color:var(--ok); border-color:var(--ok); background:#182b20; }
+    .restart { background:transparent; color:var(--muted); border:1px solid var(--border); padding:6px 12px; border-radius:6px; font-size:12px; cursor:pointer; }
+    .restart:hover { color:var(--accent); border-color:var(--accent); }
+    @media (max-width:860px) { main { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Mangalpur · Playable Vertical Slice</h1>
+    <nav>
+      <a href="/">Story Room</a>
+      <a href="/map.html">2D Map</a>
+      <a href="/bible.html">Story Bible</a>
+      <a href="/scripts.html">Scripts</a>
+      <a href="/sidemissions.html">Side Missions</a>
+      <a href="/design.html">Design Doc</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="stage">
+      <div class="loc-bar">
+        <span id="sceneTag">Chapter 1 · Day 1</span>
+        <button class="restart" onclick="restart()">Restart</button>
+      </div>
+      <div class="title" id="sceneTitle"></div>
+      <div class="audio" id="sceneAudio"></div>
+      <div class="text" id="sceneText"></div>
+      <div class="choices" id="choices"></div>
+    </section>
+
+    <aside>
+      <div class="box">
+        <h3>Journal Flags (No Hidden Score)</h3>
+        <div class="pills" id="flags"></div>
+      </div>
+      <div class="box">
+        <h3>3-Column Evidence Folder</h3>
+        <div class="col"><strong>What I know</strong><ul id="knowList"></ul></div>
+        <div class="col"><strong>What I cannot prove</strong><ul id="unkList"></ul></div>
+        <div class="col"><strong>What the diary promises</strong><ul id="diaryList"></ul></div>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    const initState = () => ({
+      scene: 'd1_market',
+      know: ['Mirror glass was already cracked when purchased.'],
+      unk: ['Original owner of the mirror.', 'Why Mohan rushed the sale.'],
+      diary: [],
+      flags: {
+        bedsheet: false, receipt: false, kavya: false, meter: false,
+        diaryReject: false, shard1: false, nainaUnderstood: false,
+        sparrow: false, house3Asha: false, markerAsha: false, coverWait: false
+      }
+    });
+    let st = initState();
+
+    const addOnce = (arr, item) => { if (!arr.includes(item)) arr.push(item); };
+    const removeItem = (arr, item) => { const i = arr.indexOf(item); if (i >= 0) arr.splice(i, 1); };
+
+    const SCENES = {
+      d1_market: {
+        tag: 'Chapter 1 · Day 1 · Thief Market',
+        title: 'Mohan\'s Stall',
+        audio: 'Ambience: distant auto horn, steel shutter rattle, faded red cloth rustling.',
+        text: 'Before sundown, Mohan lifts a heavy old mirror wrapped in faded red cloth. Its carved wooden corner looks just like the edge in your late mother Meera\'s half-torn photo. Old glued paper hides the back.',
+        choices: [
+          { label: 'Buy the mirror and carry it home (Hallway hook).', next: 'd3_proof' },
+          { label: 'Ask Mohan for a receipt before leaving (Side Mission 1 · TRUTH).', next: 'd1_sm1', act: () => {
+            st.flags.receipt = true;
+            addOnce(st.know, 'SM1: Salvage lot #14 from riverbank yard; glass already cracked.');
+            removeItem(st.unk, 'Original owner of the mirror.');
+          }}
+        ]
+      },
+      d1_sm1: {
+        tag: 'Chapter 1 · Side Mission 1 · Complete',
+        title: 'Carbon-Copy Receipt (#14)',
+        audio: 'Ambience: pen scratching carbon paper, market chatter.',
+        text: 'Mohan flips his stock pad. "Lot 14, riverbank salvage yard. Already cracked when I got it — that\'s all I know." He keeps ordinary records, nothing supernatural. You tuck the duplicate safely into your Evidence Folder.',
+        choices: [{ label: 'Carry the mirror home to the hallway.', next: 'd3_proof' }]
+      },
+      d3_proof: {
+        tag: 'Chapter 1 · Days 1–4 · Hallway',
+        title: 'Dust Wipe, Chalk Line & Voice Note',
+        audio: 'Ambience: steady ceiling fan hum, slow bathroom drip.',
+        text: 'Wiping dust off the hallway mirror, your reflection\'s hand wipes for one extra beat after yours stops. Days pass: soap moves, a soft tap rings at night, and your 4:09 AM voice note catches three flat hummed notes of Meera\'s lullaby cutting off before the fourth.',
+        choices: [
+          { label: 'Drape a bedsheet over the mirror before sleeping (Optional test).', next: 'd3_sheet', act: () => {
+            st.flags.bedsheet = true;
+            addOnce(st.know, 'Covering the mirror failed — sheet was folded on moved kitchen chair.');
+          }},
+          { label: 'Skip the bedsheet and check the water meter (TRUTH).', next: 'd4_kavya', act: () => {
+            st.flags.meter = true;
+            addOnce(st.know, 'Estimated water bill was high, but meter does not spin with taps closed.');
+          }}
+        ]
+      },
+      d3_sheet: {
+        tag: 'Chapter 1 · Day 4 Morning · Kitchen',
+        title: 'The Folded Bedsheet',
+        audio: 'Ambience: quiet kitchen, distant dog bark.',
+        text: 'The front door bolt is still shut from inside. The bedsheet you draped over the mirror sits neatly folded on the kitchen chair — and the chair is no longer by the window. No jump scare. Just cold quiet.',
+        choices: [{ label: 'Check the estimated water bill & call options.', next: 'd4_kavya' }]
+      },
+      d4_kavya: {
+        tag: 'Chapter 1 · Side Mission 2 · Phone Choice',
+        title: 'Call Kavya or Keep It Private?',
+        audio: 'Ambience: phone dial tone, quiet hallway.',
+        text: 'You stare at the voice-note recording and the doubled estimated bill. Kavya has been your friend since school. Sharing gives her real context — keeping it private leaves you fully solo.',
+        choices: [
+          { label: 'Send Kavya the clip, bill & schedule check-ins (SM2 · TRUST).', next: 'd6_break', act: () => {
+            st.flags.kavya = true;
+            addOnce(st.know, 'Kavya knows the check-in times and is preparing the safe main-road pickup.');
+          }},
+          { label: 'Keep it private for now (Solo Route).', next: 'd6_break' }
+        ]
+      },
+      d6_break: {
+        tag: 'Chapter 1 · Day 6 · The Hallway Mirror',
+        title: 'Three Notes From a Closed Piano',
+        audio: 'Ambience: three slow felt hammer notes while the dusty piano lid stays closed.',
+        text: 'After unlocking Meera\'s study cabinet (notes warning "quiet for twelve years — do not join what breaks") and seeing the census copy list "2 — Nai—", the hallway mirror freezes. The brass hook begins to slip.',
+        choices: [
+          { label: 'Cover the mirror and wait for Kavya (7:00 PM branch).', next: 'c2_temple', act: () => {
+            st.flags.coverWait = true;
+            addOnce(st.know, 'Frame backing revealed: MANGALPUR — OLD TEMPLE LANE.');
+          }},
+          { label: 'Pull the heavy mirror off the wall alone (6:52 PM branch).', next: 'c2_temple', act: () => {
+            addOnce(st.know, 'Frame backing revealed: MANGALPUR — OLD TEMPLE LANE.');
+          }}
+        ]
+      },
+      c2_temple: {
+        tag: 'Chapter 2 · Day 7 · Mangalpur Temple',
+        title: 'Old Temple Lane & The False Diary',
+        audio: 'Ambience: ordinary brass bell tail, shallow rainwater trough drip.',
+        text: 'The bus drops you at the last normal junction. Inside Mangalpur\'s empty temple courtyard sits a dry stone niche with a red-cloth diary — and a separate tray with Shard #1 and a faded blue school ribbon. The diary promises: "Bring every piece back to the frame, and the one you lost will step back into your arms."',
+        choices: [
+          { label: 'Stay through Shard #1 memory & reject the diary (TRUTH + MERCY).', next: 'c2_village', act: () => {
+            st.flags.shard1 = true;
+            st.flags.diaryReject = true;
+            st.flags.nainaUnderstood = true;
+            addOnce(st.diary, 'Reunion if you restore the frame (contradicts Meera\'s note).');
+            addOnce(st.know, 'Shard #1 memory warned Naina not to touch the red cloth after sunset.');
+          }},
+          { label: 'Pocket the shard without reading deeply & move on.', next: 'c2_village', act: () => {
+            st.flags.shard1 = true;
+            addOnce(st.diary, 'Reunion if you restore the frame.');
+          }}
+        ]
+      },
+      c2_village: {
+        tag: 'Chapter 2 · Days 8–9 · Exploring Mangalpur',
+        title: 'School, Empty Houses & Bamboo Path',
+        audio: 'Ambience: mechanical hand pump creak, window latch knock, bamboo leaf clicks.',
+        text: 'The shop ledger points to the well key and temple store room (Shard #2 + J1 hands). The school office reveals a 12-year-old photo of Naina and younger Meera. You can now investigate optional side stories before the final walk.',
+        choices: [
+          { label: 'Search Empty Houses (SM3 — House 3 Asha index) & Naina\'s Sparrow (SM4).', next: 'c2_marker', act: () => {
+            st.flags.house3Asha = true;
+            st.flags.sparrow = true;
+            addOnce(st.know, 'House 3 partial index: Asha (name + date, ~30 yrs ago).');
+            addOnce(st.know, 'Carried Naina\'s carved wooden sparrow with her blue ribbon.');
+            st.flags.nainaUnderstood = true;
+          }},
+          { label: 'Skip optional houses and go straight toward Bamboo Bend.', next: 'c2_marker' }
+        ]
+      },
+      c2_marker: {
+        tag: 'Chapter 2 · Day 9 · Bamboo Bend',
+        title: 'Meera\'s House, Tea Stall & Optional Marker',
+        audio: 'Ambience: uneven dry leaf clicks, shutter rattle in the distance.',
+        text: 'Behind bamboo sits Meera\'s hidden house (yellow scarf + Shard #4: Meera interrupting after Naina was trapped). At the village tea stall sit the EMPTY original diary box, missing carved corner, Caretaker\'s confession, and Shard #5.',
+        choices: [
+          { label: 'Check the overgrown west spur for the Caretaker\'s Marker (SM5 · Asha).', next: 'c2_redx', act: () => {
+            st.flags.markerAsha = true;
+            addOnce(st.know, 'Caretaker\'s note: Asha was his daughter who died of illness (~30 yrs ago).');
+            removeItem(st.unk, 'Why Mohan rushed the sale.');
+          }},
+          { label: 'Head straight to the final walk (Bamboo Bend J4 -> Red X).', next: 'c2_redx' }
+        ]
+      },
+      c2_redx: {
+        tag: 'Act 4 · Scene 10C · The Red X Outline',
+        title: 'Silent Reveal & Final Trust Choice',
+        audio: 'Ambience: STRICTLY SILENT at Bamboo Bend (Meera\'s yellow scarf). Then dry wall path silence.',
+        text: 'Meera\'s silent shadow wearing her yellow scarf guides you away from the wrong turn to the Red X behind the courtyard wall. Four shallow dents sit in dust — only an outline, never a working frame. The mimic begs: "Bring the last piece, Anjali. You\'re so close."',
+        choices: [
+          { label: 'Accept the diary\'s promise and repeat it inside the outline.', cls: 'danger', next: 'end_a' },
+          { label: 'Refuse the diary, leave the outline empty, and place Meera\'s scarf as farewell.', resolve: true }
+        ]
+      },
+      end_a: {
+        tag: 'Ending A · Bad Ending',
+        title: '"The Promise"',
+        audio: 'Dead silence. One phone buzz on cold stone.',
+        text: 'The trough reflection freezes while you move. Walking toward the gate, your reflection stays behind at the Red X silently mouthing three notes. Cut to black. Your abandoned phone lights up: "Did you make it out? Call me."',
+        choices: [{ label: 'Play Again', next: 'RESET' }]
+      },
+      end_b: {
+        tag: 'Ending B · Bittersweet Ending',
+        title: '"The Unfinished Escape"',
+        audio: 'Morning birds past the village junction.',
+        text: 'Refusing the lie was enough to free you — the morning road opens straight ahead. You walk out safely into daylight, though Naina\'s fate remains uncertain and your evidence folder is still thin.',
+        choices: [{ label: 'Play Again', next: 'RESET' }]
+      },
+      end_c: {
+        tag: 'Ending C · True Ending',
+        title: '"The Release"',
+        audio: 'J5: one resonant brass bell strike, trough reflection collapses flat. Sunrise silence.',
+        text: 'You walk away without looking back. Crossing the boundary at sunrise after the 6:05 AM check-in, Naina\'s quiet tired voice whispers once: "Thank you." At the main junction, your side-mirror reflection blinks in exact sync.',
+        choices: [{ label: 'Play Again', next: 'RESET' }]
+      },
+      end_d: {
+        tag: 'Ending D · Hidden / Best Ending',
+        title: '"Two Names Remembered"',
+        audio: 'Ceiling fan hum, pen scratching official logbook, warm daylight.',
+        text: 'After the 6:05 AM sunrise check-in, you and Kavya visit the district office during public-counter hours. The clerk logs verified copies and issues two reference numbers — no instant miracle, just an official review begun. For the first time in years, both Naina and Asha are no longer lost inside private papers. Your rearview reflection blinks in exact sync.',
+        choices: [{ label: 'Play Again', next: 'RESET' }]
+      }
+    };
+
+    function resolveRefuse() {
+      const hasAshaBoth = st.flags.house3Asha && st.flags.markerAsha;
+      if (hasAshaBoth && st.flags.kavya) return 'end_d';
+      if (st.flags.nainaUnderstood || st.flags.diaryReject || st.flags.receipt || st.flags.bedsheet) return 'end_c';
+      return 'end_b';
+    }
+
+    function render() {
+      const sc = SCENES[st.scene];
+      document.getElementById('sceneTag').textContent = sc.tag;
+      document.getElementById('sceneTitle').textContent = sc.title;
+      document.getElementById('sceneAudio').textContent = sc.audio;
+      document.getElementById('sceneText').textContent = sc.text;
+
+      const ch = document.getElementById('choices');
+      ch.innerHTML = '';
+      sc.choices.forEach((c) => {
+        const b = document.createElement('button');
+        b.className = 'choice ' + (c.cls || '');
+        b.textContent = c.label;
+        b.onclick = () => {
+          if (c.next === 'RESET') { restart(); return; }
+          if (c.act) c.act();
+          st.scene = c.resolve ? resolveRefuse() : c.next;
+          render();
+        };
+        ch.appendChild(b);
+      });
+
+      const flagsEl = document.getElementById('flags');
+      const items = [
+        ['SM1 Receipt', st.flags.receipt],
+        ['SM2 Kavya TRUST', st.flags.kavya],
+        ['SM3 House 3 Asha', st.flags.house3Asha],
+        ['SM4 Sparrow', st.flags.sparrow],
+        ['SM5 Marker Asha', st.flags.markerAsha],
+        ['Bedsheet Test', st.flags.bedsheet],
+        ['Naina Understood', st.flags.nainaUnderstood],
+      ];
+      flagsEl.innerHTML = items.map(([k, v]) => `<span class="pill ${v ? 'on' : ''}">${v ? '✓ ' : ''}${k}</span>`).join('');
+
+      document.getElementById('knowList').innerHTML = st.know.map((x) => `<li>${x}</li>`).join('');
+      document.getElementById('unkList').innerHTML = st.unk.length ? st.unk.map((x) => `<li>${x}</li>`).join('') : '<li>Key unknowns verified.</li>';
+      document.getElementById('diaryList').innerHTML = st.diary.length ? st.diary.map((x) => `<li>${x}</li>`).join('') : '<li>Not found yet.</li>';
+    }
+
+    function restart() { st = initState(); render(); }
+    render();
+  </script>
+</body>
+</html>
