@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mangalpur — Interactive 2D Top-View Map</title>
+  <title>Mangalpur — Interactive 2D Top-View Map (9-Day Canon)</title>
   <style>
     :root {
       --bg: #0f1115;
@@ -16,9 +16,9 @@
       --danger: #d95c5c;
       --shard: #79c7e3;
       --mission: #79c993;
+      --gem: #d49ce8;
       --chalk: #e8e6df;
-      --loop: #c96b88;
-      --water: #3a5d7c;
+      --portal: #c96b88;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -37,11 +37,11 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
       flex-wrap: wrap;
     }
-    .brand { display: flex; align-items: center; gap: 12px; }
-    .brand h1 { font-size: 16px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+    .brand { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .brand h1 { font-size: 15px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
     .brand span { font-size: 12px; color: var(--muted); }
     .tabs { display: flex; gap: 8px; }
     .tab-btn {
@@ -57,7 +57,7 @@
     }
     .tab-btn:hover { color: var(--text); border-color: #46506b; }
     .tab-btn.active { background: #2c2418; color: var(--accent); border-color: var(--accent); }
-    .controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .controls { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
     .chip {
       font-size: 12px;
       padding: 5px 10px;
@@ -76,106 +76,57 @@
     main {
       flex: 1;
       display: grid;
-      grid-template-columns: 1fr 340px;
+      grid-template-columns: 1fr 360px;
       min-height: 0;
     }
     .canvas-wrap {
       position: relative;
-      background:
-        radial-gradient(circle at 50% 50%, #171b26 0%, #0d0f14 100%);
+      background: radial-gradient(circle at 50% 50%, #171b26 0%, #0d0f14 100%);
       overflow: hidden;
     }
-    svg.map {
-      width: 100%;
-      height: 100%;
-      cursor: grab;
-      display: block;
-    }
+    svg.map { width: 100%; height: 100%; cursor: grab; display: block; }
     svg.map:active { cursor: grabbing; }
-    .zoom-tools {
-      position: absolute;
-      bottom: 16px;
-      left: 16px;
-      display: flex;
-      gap: 6px;
-    }
+    .zoom-tools { position: absolute; bottom: 16px; left: 16px; display: flex; gap: 6px; }
     .zoom-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      background: rgba(22, 25, 34, 0.92);
-      color: var(--text);
-      font-size: 16px;
-      cursor: pointer;
+      width: 34px; height: 34px; border-radius: 6px;
+      border: 1px solid var(--border); background: rgba(22,25,34,0.92);
+      color: var(--text); font-size: 16px; cursor: pointer;
     }
     .zoom-btn:hover { border-color: var(--accent); color: var(--accent); }
     .compass {
-      position: absolute;
-      top: 16px;
-      left: 16px;
-      background: rgba(22, 25, 34, 0.85);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 12px;
-      font-size: 11px;
-      color: var(--muted);
-      letter-spacing: 0.12em;
-      pointer-events: none;
+      position: absolute; top: 16px; left: 16px;
+      background: rgba(22,25,34,0.88); border: 1px solid var(--border);
+      border-radius: 8px; padding: 8px 12px; font-size: 11px;
+      color: var(--muted); letter-spacing: 0.1em; pointer-events: none;
     }
     .legend {
-      position: absolute;
-      bottom: 16px;
-      right: 16px;
-      background: rgba(22, 25, 34, 0.9);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 10px 12px;
-      font-size: 11px;
-      color: var(--muted);
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
+      position: absolute; bottom: 16px; right: 16px;
+      background: rgba(22,25,34,0.92); border: 1px solid var(--border);
+      border-radius: 8px; padding: 10px 12px; font-size: 11px;
+      color: var(--muted); display: flex; flex-direction: column; gap: 5px;
       pointer-events: none;
     }
     .legend-row { display: flex; align-items: center; gap: 7px; }
     aside {
-      background: var(--panel);
-      border-left: 1px solid var(--border);
-      padding: 18px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
+      background: var(--panel); border-left: 1px solid var(--border);
+      padding: 18px; overflow-y: auto; display: flex;
+      flex-direction: column; gap: 14px;
     }
     .badge {
-      display: inline-block;
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      padding: 3px 8px;
-      border-radius: 4px;
-      background: var(--panel-2);
-      color: var(--accent);
-      border: 1px solid var(--border);
-      margin-bottom: 6px;
+      display: inline-block; font-size: 11px; text-transform: uppercase;
+      letter-spacing: 0.08em; padding: 3px 8px; border-radius: 4px;
+      background: var(--panel-2); color: var(--accent);
+      border: 1px solid var(--border); margin-bottom: 6px;
     }
     .info-title { font-size: 18px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
-    .info-sub { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+    .info-sub { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
     .card {
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 12px;
-      font-size: 13px;
-      line-height: 1.5;
+      background: var(--panel-2); border: 1px solid var(--border);
+      border-radius: 8px; padding: 12px; font-size: 13px; line-height: 1.5;
     }
     .card h3 {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-      margin-bottom: 6px;
+      font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--muted); margin-bottom: 6px;
     }
     .loc-node { cursor: pointer; transition: opacity 0.15s; }
     .loc-node:hover rect, .loc-node:hover circle { stroke: #f3d28e; stroke-width: 2.5; }
@@ -183,23 +134,17 @@
     .hidden { display: none !important; }
     .quick-list { display: flex; flex-direction: column; gap: 6px; }
     .quick-item {
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 8px 10px;
-      font-size: 12px;
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      color: var(--text);
+      background: #171b25; border: 1px solid var(--border); border-radius: 6px;
+      padding: 8px 10px; font-size: 12px; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center; color: var(--text);
+      gap: 8px;
     }
     .quick-item:hover { border-color: var(--accent); }
-    .quick-item small { color: var(--muted); font-size: 11px; }
+    .quick-item small { color: var(--muted); font-size: 11px; white-space: nowrap; }
     a.back-link { color: var(--muted); font-size: 12px; text-decoration: none; }
     a.back-link:hover { color: var(--accent); }
-    @media (max-width: 860px) {
-      main { grid-template-columns: 1fr; grid-template-rows: 1fr 280px; }
+    @media (max-width: 900px) {
+      main { grid-template-columns: 1fr; grid-template-rows: 1fr 290px; }
       aside { border-left: none; border-top: 1px solid var(--border); }
     }
   </style>
@@ -208,279 +153,311 @@
   <header>
     <div class="brand">
       <h1>Mangalpur · 2D Map</h1>
-      <span>v3.0 Top-View Atlas</span>
+      <span>9-Day Canon · 180 min · No Bus · No Recorder</span>
       <a class="back-link" href="/">← Story Room</a>
-      <a class="back-link" href="/bible.html">· Story Bible</a>
-      <a class="back-link" href="/scripts.html">· Scripts</a>
-      <a class="back-link" href="/design.html">· Design Doc</a>
-      <a class="back-link" href="/play.html">· Play Demo</a>
+      <a class="back-link" href="/reference.html">· v3.0 Archive</a>
+      <a class="back-link" href="/hub.html">· Hub</a>
     </div>
     <div class="tabs">
-      <button class="tab-btn active" id="tabCh1" onclick="switchMap('ch1')">Chapter 1: Home &amp; Town</button>
-      <button class="tab-btn" id="tabCh2" onclick="switchMap('ch2')">Chapter 2: Mangalpur Village</button>
+      <button class="tab-btn active" id="tabCh1" onclick="switchMap('ch1')">Chapter 1: Days 1–4 (80m)</button>
+      <button class="tab-btn" id="tabCh2" onclick="switchMap('ch2')">Chapter 2: Days 5–9 (100m)</button>
     </div>
     <div class="controls">
-      <button class="chip active" data-layer="shards" onclick="toggleLayer(this)"><span class="dot" style="background:var(--shard)"></span>Shards</button>
-      <button class="chip active" data-layer="scares" onclick="toggleLayer(this)"><span class="dot" style="background:var(--danger)"></span>Jump Scares</button>
+      <button class="chip active" data-layer="shards" onclick="toggleLayer(this)"><span class="dot" style="background:var(--shard)"></span>Shards (1–5)</button>
+      <button class="chip active" data-layer="scares" onclick="toggleLayer(this)"><span class="dot" style="background:var(--danger)"></span>Scares (9)</button>
       <button class="chip active" data-layer="missions" onclick="toggleLayer(this)"><span class="dot" style="background:var(--mission)"></span>Side Missions</button>
+      <button class="chip active" data-layer="gems" onclick="toggleLayer(this)"><span class="dot" style="background:var(--gem)"></span>Gems (18)</button>
       <button class="chip active" data-layer="chalk" onclick="toggleLayer(this)"><span class="dot" style="background:var(--chalk)"></span>Chalk Trail</button>
-      <button class="chip active" data-layer="loop" onclick="toggleLayer(this)"><span class="dot" style="background:var(--loop)"></span>Loop Boundary</button>
     </div>
   </header>
 
   <main>
     <div class="canvas-wrap">
-      <div class="compass">N ↑ · Top-View Blueprint</div>
+      <div class="compass">N ↑ · Top-View Blueprint · Updated to Approved fixx.md Pages</div>
 
-      <!-- CHAPTER 1 SVG -->
-      <svg id="mapCh1" class="map" viewBox="0 0 1100 700">
+      <!-- CHAPTER 1 SVG (DAYS 1–4 · 80 MIN) -->
+      <svg id="mapCh1" class="map" viewBox="0 0 1120 700">
         <g id="vpCh1">
-          <!-- Town Loop Roads -->
-          <path d="M 180 540 L 920 540 L 920 630 L 180 630 Z" fill="none" stroke="#2d3448" stroke-width="28" stroke-linejoin="round" />
-          <path d="M 550 430 L 550 540" stroke="#2d3448" stroke-width="26" />
-          <path d="M 920 540 L 1060 540" stroke="#2d3448" stroke-width="26" />
-          <path d="M 180 540 L 40 540" stroke="#2d3448" stroke-width="26" />
-
-          <!-- Loop Boundary -->
-          <g class="layer-loop">
-            <rect x="130" y="490" width="840" height="175" rx="22" fill="none" stroke="#c96b88" stroke-width="2.5" stroke-dasharray="10 7" />
-            <text x="148" y="656" fill="#c96b88" font-size="11" letter-spacing="1.2">NIGHT 5 TOWN LOOP BOUNDARY (STAYS AT HOME TOWN ONLY)</text>
-          </g>
+          <!-- Town Streets -->
+          <path d="M 55 545 L 1065 545" stroke="#2a3142" stroke-width="30" stroke-linecap="round" />
+          <path d="M 548 430 L 548 545" stroke="#2a3142" stroke-width="26" />
+          <path d="M 190 545 L 190 632 L 548 632" fill="none" stroke="#262c3b" stroke-width="22" stroke-linejoin="round" />
 
           <!-- House Outer Shell -->
-          <rect x="250" y="95" width="600" height="340" rx="8" fill="#181c26" stroke="#47516b" stroke-width="3" />
-          <text x="268" y="84" fill="#9aa0ae" font-size="12" letter-spacing="1.5">ANJALI'S HOUSE (FLOORPLAN)</text>
+          <rect x="210" y="80" width="680" height="352" rx="10" fill="#181c26" stroke="#47516b" stroke-width="3" />
+          <text x="225" y="68" fill="#9aa0ae" font-size="12" letter-spacing="1.4">ANJALI'S HOME — REAL TOWN (DAYS 1–4 · 80 MIN · NO VOICE RECORDER)</text>
 
-          <!-- Rooms -->
+          <!-- Living Room -->
+          <g class="loc-node" data-id="c1_living" onclick="selectLoc('c1_living', this)">
+            <rect x="225" y="96" width="210" height="162" rx="5" fill="#23202a" stroke="#6c5f82" stroke-width="1.8" />
+            <text x="330" y="156" text-anchor="middle" fill="#e6e4de" font-size="14" font-weight="600">Living Room</text>
+            <text x="330" y="176" text-anchor="middle" fill="#c7b89c" font-size="11">Single Family Photo</text>
+            <text x="330" y="193" text-anchor="middle" fill="#9aa0ae" font-size="10">Switched-Off Radio (Day 4 Pull)</text>
+            <text x="330" y="210" text-anchor="middle" fill="#79c993" font-size="10">SM1 Tea-Table Parcel</text>
+          </g>
+
+          <!-- Bedroom -->
           <g class="loc-node" data-id="c1_bedroom" onclick="selectLoc('c1_bedroom', this)">
-            <rect x="265" y="110" width="180" height="145" rx="4" fill="#1f2533" stroke="#53607f" stroke-width="1.5" />
-            <text x="355" y="176" text-anchor="middle" fill="#e6e4de" font-size="14" font-weight="600">Bedroom</text>
-            <text x="355" y="196" text-anchor="middle" fill="#9aa0ae" font-size="11">Voice Note · Nail Bent</text>
+            <rect x="225" y="272" width="210" height="145" rx="5" fill="#1f2533" stroke="#53607f" stroke-width="1.5" />
+            <text x="330" y="330" text-anchor="middle" fill="#e6e4de" font-size="14" font-weight="600">Bedroom</text>
+            <text x="330" y="350" text-anchor="middle" fill="#9aa0ae" font-size="11">Weak Hook Bent (Day 1)</text>
+            <text x="330" y="367" text-anchor="middle" fill="#79c993" font-size="10">Leave-Fast Bag (Day 3)</text>
           </g>
 
+          <!-- Bathroom -->
           <g class="loc-node" data-id="c1_bathroom" onclick="selectLoc('c1_bathroom', this)">
-            <rect x="460" y="110" width="150" height="110" rx="4" fill="#1b2430" stroke="#476682" stroke-width="1.5" />
-            <text x="535" y="160" text-anchor="middle" fill="#e6e4de" font-size="14" font-weight="600">Bathroom</text>
-            <text x="535" y="180" text-anchor="middle" fill="#9aa0ae" font-size="11">Moved Soap · Drip</text>
+            <rect x="450" y="96" width="195" height="118" rx="5" fill="#1b2430" stroke="#476682" stroke-width="1.5" />
+            <text x="547" y="144" text-anchor="middle" fill="#e6e4de" font-size="14" font-weight="600">Bathroom</text>
+            <text x="547" y="164" text-anchor="middle" fill="#9aa0ae" font-size="11">Soap &amp; Toothbrush (D1 → D2)</text>
+            <text x="547" y="181" text-anchor="middle" fill="#9aa0ae" font-size="10">Window Latch Check (D3)</text>
           </g>
 
-          <g class="loc-node" data-id="c1_storeroom" onclick="selectLoc('c1_storeroom', this)">
-            <rect x="625" y="110" width="210" height="110" rx="4" fill="#22232c" stroke="#5c596e" stroke-width="1.5" />
-            <text x="730" y="158" text-anchor="middle" fill="#e6e4de" font-size="14" font-weight="600">Storeroom</text>
-            <text x="730" y="178" text-anchor="middle" fill="#9aa0ae" font-size="11">Meera's Study Cabinet</text>
-          </g>
-
+          <!-- Hallway & Mirror -->
           <g class="loc-node" data-id="c1_hallway" onclick="selectLoc('c1_hallway', this)">
-            <rect x="460" y="232" width="175" height="185" rx="4" fill="#26221c" stroke="#e0b36b" stroke-width="2" />
-            <text x="548" y="305" text-anchor="middle" fill="#e0b36b" font-size="14" font-weight="600">Hallway &amp; Mirror</text>
-            <text x="548" y="325" text-anchor="middle" fill="#c7b89c" font-size="11">Brass Hook · Chalk Line</text>
-            <text x="548" y="342" text-anchor="middle" fill="#9aa0ae" font-size="10">Front Door (Inner Bolt)</text>
+            <rect x="450" y="228" width="195" height="189" rx="5" fill="#26221c" stroke="#e0b36b" stroke-width="2.2" />
+            <text x="547" y="286" text-anchor="middle" fill="#e0b36b" font-size="14" font-weight="600">Hallway &amp; Mirror</text>
+            <text x="547" y="306" text-anchor="middle" fill="#c7b89c" font-size="11">Brass Hook · 1-Beat Lag (D1)</text>
+            <text x="547" y="324" text-anchor="middle" fill="#9aa0ae" font-size="10">Trail (D3) · Bedsheet Test (D4)</text>
+            <text x="547" y="341" text-anchor="middle" fill="#79c7e3" font-size="10">Pull → 5 Shards · MANGALPUR</text>
+            <text x="547" y="392" text-anchor="middle" fill="#e8e6df" font-size="10">Front Door · Chalk Line (D3–D4)</text>
+          </g>
+
+          <!-- Study Cabinet / Room -->
+          <g class="loc-node" data-id="c1_study" onclick="selectLoc('c1_study', this)">
+            <rect x="660" y="96" width="215" height="118" rx="5" fill="#24202c" stroke="#6d5c78" stroke-width="1.8" />
+            <text x="767" y="142" text-anchor="middle" fill="#e6e4de" font-size="14" font-weight="600">Meera's Study Room</text>
+            <text x="767" y="162" text-anchor="middle" fill="#9aa0ae" font-size="11">Cabinet Locked D1–3 → Open D4</text>
+            <text x="767" y="179" text-anchor="middle" fill="#9aa0ae" font-size="10">"Do Not Give Your Name" · Pages</text>
+          </g>
+
+          <!-- Kitchen & Piano -->
+          <g class="loc-node" data-id="c1_kitchen" onclick="selectLoc('c1_kitchen', this)">
+            <rect x="660" y="228" width="215" height="90" rx="5" fill="#1e2625" stroke="#4d706c" stroke-width="1.5" />
+            <text x="767" y="266" text-anchor="middle" fill="#e6e4de" font-size="13" font-weight="600">Kitchen &amp; Side Door</text>
+            <text x="767" y="285" text-anchor="middle" fill="#9aa0ae" font-size="10">Stiff Latch (D1) · Key Lock (D3)</text>
           </g>
 
           <g class="loc-node" data-id="c1_piano" onclick="selectLoc('c1_piano', this)">
-            <rect x="265" y="270" width="180" height="147" rx="4" fill="#221e28" stroke="#6b5e80" stroke-width="1.5" />
-            <text x="355" y="338" text-anchor="middle" fill="#e6e4de" font-size="14" font-weight="600">Piano Room</text>
-            <text x="355" y="358" text-anchor="middle" fill="#9aa0ae" font-size="11">4th Marked Key · Lullaby</text>
+            <rect x="660" y="328" width="215" height="89" rx="5" fill="#221e28" stroke="#6b5e80" stroke-width="1.5" />
+            <text x="767" y="366" text-anchor="middle" fill="#e6e4de" font-size="13" font-weight="600">Piano Room</text>
+            <text x="767" y="385" text-anchor="middle" fill="#9aa0ae" font-size="10">4th Pencil-Marked Key (Memory)</text>
           </g>
 
-          <g class="loc-node" data-id="c1_kitchen" onclick="selectLoc('c1_kitchen', this)">
-            <rect x="650" y="232" width="185" height="185" rx="4" fill="#1e2625" stroke="#4d706c" stroke-width="1.5" />
-            <text x="742" y="308" text-anchor="middle" fill="#e6e4de" font-size="14" font-weight="600">Kitchen</text>
-            <text x="742" y="328" text-anchor="middle" fill="#9aa0ae" font-size="11">Side Door (Key Only)</text>
-            <text x="742" y="345" text-anchor="middle" fill="#9aa0ae" font-size="10">Mud Smear · Folded Sheet</text>
-          </g>
-
-          <!-- Chalk Line inside Front Door -->
+          <!-- Front Door Chalk Line -->
           <g class="layer-chalk">
-            <line x1="510" y1="408" x2="586" y2="408" stroke="#e8e6df" stroke-width="3" stroke-dasharray="5 4" />
+            <line x1="502" y1="406" x2="594" y2="406" stroke="#e8e6df" stroke-width="3.5" stroke-dasharray="5 4" />
+          </g>
+
+          <!-- Veranda -->
+          <g class="loc-node" data-id="c1_veranda" onclick="selectLoc('c1_veranda', this)">
+            <rect x="462" y="438" width="170" height="44" rx="5" fill="#1d2029" stroke="#535c73" stroke-width="1.5" />
+            <text x="547" y="465" text-anchor="middle" fill="#e6e4de" font-size="12" font-weight="600">Front Veranda (D2 Cat)</text>
           </g>
 
           <!-- Town Landmarks -->
-          <g class="loc-node" data-id="c1_bluegate" onclick="selectLoc('c1_bluegate', this)">
-            <rect x="195" y="510" width="150" height="58" rx="6" fill="#1a2736" stroke="#5b90c7" stroke-width="1.8" />
-            <text x="270" y="537" text-anchor="middle" fill="#e6e4de" font-size="13" font-weight="600">Blue Gate</text>
-            <text x="270" y="554" text-anchor="middle" fill="#9aa0ae" font-size="10">Loop Landmark</text>
+          <g class="loc-node" data-id="c1_market" onclick="selectLoc('c1_market', this)">
+            <rect x="75" y="596" width="205" height="68" rx="6" fill="#28211b" stroke="#e0b36b" stroke-width="2" />
+            <text x="177" y="626" text-anchor="middle" fill="#e0b36b" font-size="13" font-weight="600">Thief Market · Mohan</text>
+            <text x="177" y="644" text-anchor="middle" fill="#9aa0ae" font-size="10">Day 1 Mirror (Crack + Chipped Corner)</text>
           </g>
 
-          <g class="loc-node" data-id="c1_streetlight" onclick="selectLoc('c1_streetlight', this)">
-            <rect x="468" y="510" width="164" height="58" rx="6" fill="#2b2419" stroke="#e0b36b" stroke-width="1.8" />
-            <text x="550" y="537" text-anchor="middle" fill="#e0b36b" font-size="13" font-weight="600">Broken Streetlight</text>
-            <text x="550" y="554" text-anchor="middle" fill="#9aa0ae" font-size="10">Town Only · Ticket + Chalk</text>
+          <g class="loc-node" data-id="c1_bluegate" onclick="selectLoc('c1_bluegate', this)">
+            <rect x="260" y="514" width="170" height="60" rx="6" fill="#1a2736" stroke="#5b90c7" stroke-width="1.8" />
+            <text x="345" y="542" text-anchor="middle" fill="#e6e4de" font-size="13" font-weight="600">Blue Gate</text>
+            <text x="345" y="559" text-anchor="middle" fill="#9aa0ae" font-size="10">Real Town Only (Never Ch 2)</text>
           </g>
 
           <g class="loc-node" data-id="c1_teastall" onclick="selectLoc('c1_teastall', this)">
-            <rect x="730" y="510" width="155" height="58" rx="6" fill="#242024" stroke="#7d6473" stroke-width="1.8" />
-            <text x="807" y="537" text-anchor="middle" fill="#e6e4de" font-size="13" font-weight="600">Corner Tea Stall</text>
-            <text x="807" y="554" text-anchor="middle" fill="#9aa0ae" font-size="10">Closed at Night</text>
-          </g>
-
-          <g class="loc-node layer-missions" data-id="c1_market" onclick="selectLoc('c1_market', this)">
-            <rect x="50" y="582" width="165" height="62" rx="6" fill="#182a20" stroke="#79c993" stroke-width="2" />
-            <text x="132" y="610" text-anchor="middle" fill="#79c993" font-size="13" font-weight="600">Thief Market Stall</text>
-            <text x="132" y="627" text-anchor="middle" fill="#9aa0ae" font-size="10">Side Mission 1 · Receipt</text>
-          </g>
-
-          <g class="loc-node layer-missions" data-id="c1_pickup" onclick="selectLoc('c1_pickup', this)">
-            <rect x="935" y="582" width="135" height="62" rx="6" fill="#182a20" stroke="#79c993" stroke-width="2" />
-            <text x="1002" y="608" text-anchor="middle" fill="#79c993" font-size="12" font-weight="600">Main Road Stop</text>
-            <text x="1002" y="625" text-anchor="middle" fill="#9aa0ae" font-size="10">Friend · Bus to Ch 2</text>
+            <rect x="655" y="514" width="185" height="60" rx="6" fill="#242024" stroke="#7d6473" stroke-width="1.8" />
+            <text x="747" y="542" text-anchor="middle" fill="#e6e4de" font-size="13" font-weight="600">Corner Tea Stall &amp; Shop</text>
+            <text x="747" y="559" text-anchor="middle" fill="#9aa0ae" font-size="10">D2 Errand · D3 Mop &amp; Chalk</text>
           </g>
 
           <g class="loc-node" data-id="c1_police" onclick="selectLoc('c1_police', this)">
-            <rect x="935" y="340" width="135" height="58" rx="6" fill="#1d2332" stroke="#5e7299" stroke-width="1.5" />
-            <text x="1002" y="366" text-anchor="middle" fill="#e6e4de" font-size="12" font-weight="600">Local Station</text>
-            <text x="1002" y="383" text-anchor="middle" fill="#9aa0ae" font-size="10">Day 5 Call · Ending D</text>
+            <rect x="885" y="514" width="165" height="60" rx="6" fill="#1d2332" stroke="#5e7299" stroke-width="1.8" />
+            <text x="967" y="542" text-anchor="middle" fill="#e6e4de" font-size="12" font-weight="600">Kavya &amp; Police</text>
+            <text x="967" y="559" text-anchor="middle" fill="#9aa0ae" font-size="10">D3 Check · Ending D Only</text>
           </g>
 
-          <!-- Mirror Break marker -->
-          <g class="loc-node layer-shards" data-id="c1_hallway" onclick="selectLoc('c1_hallway', this)">
-            <circle cx="548" cy="252" r="10" fill="#132c38" stroke="#79c7e3" stroke-width="2" />
-            <text x="548" y="256" text-anchor="middle" fill="#79c7e3" font-size="10" font-weight="700">M</text>
+          <!-- Mirror Portal Link -->
+          <g class="loc-node layer-shards" onclick="switchMap('ch2')">
+            <rect x="920" y="218" width="160" height="82" rx="8" fill="#132c38" stroke="#79c7e3" stroke-width="2" />
+            <text x="1000" y="249" text-anchor="middle" fill="#79c7e3" font-size="12" font-weight="700">MIRROR PULL → CH 2</text>
+            <text x="1000" y="268" text-anchor="middle" fill="#c7e6f2" font-size="10">Direct to Mirror-Copy House</text>
+            <text x="1000" y="284" text-anchor="middle" fill="#9aa0ae" font-size="10">(Click to open Chapter 2)</text>
+          </g>
+
+          <!-- Jump Scares Ch 1 (S1-S4) -->
+          <g class="layer-scares">
+            <g class="loc-node" onclick="selectLoc('c1_market', this)"><circle cx="272" cy="604" r="11" fill="#3a171c" stroke="#d95c5c" stroke-width="2"/><text x="272" y="608" text-anchor="middle" fill="#d95c5c" font-size="9" font-weight="700">S1</text></g>
+            <g class="loc-node" onclick="selectLoc('c1_veranda', this)"><circle cx="628" cy="444" r="11" fill="#3a171c" stroke="#d95c5c" stroke-width="2"/><text x="628" y="448" text-anchor="middle" fill="#d95c5c" font-size="9" font-weight="700">S2</text></g>
+            <g class="loc-node" onclick="selectLoc('c1_hallway', this)"><circle cx="462" cy="396" r="11" fill="#3a171c" stroke="#d95c5c" stroke-width="2"/><text x="462" y="400" text-anchor="middle" fill="#d95c5c" font-size="9" font-weight="700">S3</text></g>
+            <g class="loc-node" onclick="selectLoc('c1_study', this)"><circle cx="868" cy="108" r="11" fill="#3a171c" stroke="#d95c5c" stroke-width="2"/><text x="868" y="112" text-anchor="middle" fill="#d95c5c" font-size="9" font-weight="700">S4</text></g>
+          </g>
+
+          <!-- Gem Pins Ch 1 (8 gems) -->
+          <g class="layer-gems">
+            <circle cx="242" cy="112" r="7" fill="#321d3b" stroke="#d49ce8" stroke-width="1.8"><title>Day 1 Gem 1: Blue-green glass pendant</title></circle>
+            <circle cx="676" cy="402" r="7" fill="#321d3b" stroke="#d49ce8" stroke-width="1.8"><title>Day 1 Gem 2: Amber glass marble</title></circle>
+            <circle cx="856" cy="242" r="7" fill="#321d3b" stroke="#d49ce8" stroke-width="1.8"><title>Day 2 Gem 1: Green glass charm</title></circle>
+            <circle cx="275" cy="526" r="7" fill="#321d3b" stroke="#d49ce8" stroke-width="1.8"><title>Day 2 Gem 2: Pale glass bead</title></circle>
+            <circle cx="468" cy="244" r="7" fill="#321d3b" stroke="#d49ce8" stroke-width="1.8"><title>Day 3 Gem 1: Milky-white pebble</title></circle>
+            <circle cx="630" cy="112" r="7" fill="#321d3b" stroke="#d49ce8" stroke-width="1.8"><title>Day 3 Gem 2: Honey-coloured glass button</title></circle>
+            <circle cx="676" cy="112" r="7" fill="#321d3b" stroke="#d49ce8" stroke-width="1.8"><title>Day 4 Gem 1: Deep-red glass bead</title></circle>
+            <circle cx="856" cy="198" r="7" fill="#321d3b" stroke="#d49ce8" stroke-width="1.8"><title>Day 4 Gem 2: Pale violet glass drop</title></circle>
           </g>
         </g>
       </svg>
 
-      <!-- CHAPTER 2 SVG -->
-      <svg id="mapCh2" class="map hidden" viewBox="0 0 1200 760">
+      <!-- CHAPTER 2 SVG (DAYS 5–9 · 100 MIN) -->
+      <svg id="mapCh2" class="map hidden" viewBox="0 0 1200 740">
         <g id="vpCh2">
-          <!-- Village Roads -->
-          <path d="M 80 650 L 390 650 L 560 490 L 790 490 L 790 250" fill="none" stroke="#2a3142" stroke-width="28" stroke-linecap="round" stroke-linejoin="round" />
-          <path d="M 560 490 L 360 350 L 360 190" fill="none" stroke="#2a3142" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" />
-          <path d="M 790 360 L 1000 360 L 1000 180" fill="none" stroke="#2a3142" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" />
+          <!-- Village Lanes (No Bus Road!) -->
+          <path d="M 190 610 L 540 500 L 790 500 L 790 250" fill="none" stroke="#2a3142" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M 540 500 L 340 350 L 340 190" fill="none" stroke="#2a3142" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M 790 360 L 970 360" fill="none" stroke="#2a3142" stroke-width="18" stroke-linecap="round" />
+          <path d="M 540 500 L 660 220 L 790 220" fill="none" stroke="#262c3b" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" />
 
-          <!-- Safe Chalk Trail -->
+          <!-- Safe Chalk Trail behind Bamboo -->
           <g class="layer-chalk">
-            <path d="M 540 505 C 470 505, 430 430, 495 365 C 550 310, 610 265, 675 180 C 730 125, 845 125, 920 180" fill="none" stroke="#e8e6df" stroke-width="3" stroke-dasharray="7 6" />
-            <text x="480" y="340" fill="#e8e6df" font-size="10" letter-spacing="0.8">SAFE CHALK TRAIL</text>
+            <path d="M 540 485 C 510 380, 560 290, 610 185 C 660 120, 740 120, 770 190" fill="none" stroke="#e8e6df" stroke-width="3" stroke-dasharray="7 6" />
+            <text x="530" y="290" fill="#e8e6df" font-size="10" letter-spacing="0.8">DAY 8 CHALK TRAIL</text>
           </g>
 
-          <!-- Daylight Loop Boundary -->
-          <g class="layer-loop">
-            <rect x="240" y="65" width="905" height="585" rx="34" fill="none" stroke="#c96b88" stroke-width="2.5" stroke-dasharray="12 8" />
-            <text x="265" y="56" fill="#c96b88" font-size="11" letter-spacing="1.2">MANGALPUR DAYLIGHT LOOP BOUNDARY (AFTER CHIPPED BLUE WALL)</text>
+          <text x="48" y="42" fill="#9aa0ae" font-size="12" letter-spacing="1.4">MANGALPUR VILLAGE — MIRROR SIDE (DAYS 5–9 · 100 MIN · OFFLINE PHONE ONLY · NO BUS / DRIVER)</text>
+
+          <!-- Mirror-Copy House (Day 5 Start) -->
+          <g class="loc-node" data-id="c2_copyhouse" onclick="selectLoc('c2_copyhouse', this)">
+            <rect x="46" y="560" width="210" height="106" rx="8" fill="#1b2633" stroke="#79c7e3" stroke-width="2.4" />
+            <text x="151" y="592" text-anchor="middle" fill="#79c7e3" font-size="13" font-weight="700">Mirror-Copy House</text>
+            <text x="151" y="611" text-anchor="middle" fill="#e6e4de" font-size="11">Day 5 Start · Flipped House</text>
+            <text x="151" y="628" text-anchor="middle" fill="#9aa0ae" font-size="10">Shard #1 · Leave-Fast Bag</text>
+            <text x="151" y="645" text-anchor="middle" fill="#9aa0ae" font-size="10">Chipped Blue Wall Outside</text>
           </g>
 
-          <!-- Bus Junction (Outside Loop) -->
-          <g class="loc-node" data-id="c2_junction" onclick="selectLoc('c2_junction', this)">
-            <rect x="45" y="616" width="165" height="68" rx="6" fill="#182a20" stroke="#79c993" stroke-width="2" />
-            <text x="127" y="646" text-anchor="middle" fill="#79c993" font-size="13" font-weight="600">Main Bus Junction</text>
-            <text x="127" y="665" text-anchor="middle" fill="#9aa0ae" font-size="10">Safe · Sunrise Epilogue</text>
-          </g>
-
-          <!-- Approach Landmarks -->
-          <g class="loc-node" data-id="c2_bluewall" onclick="selectLoc('c2_bluewall', this)">
-            <rect x="275" y="592" width="165" height="58" rx="6" fill="#1a2736" stroke="#5b90c7" stroke-width="1.8" />
-            <text x="357" y="618" text-anchor="middle" fill="#e6e4de" font-size="12" font-weight="600">Chipped Blue Wall</text>
-            <text x="357" y="635" text-anchor="middle" fill="#9aa0ae" font-size="10">Paint Drip · Fallen Branch</text>
-          </g>
-
-          <!-- Village Square -->
+          <!-- Village Square & Hand Pump -->
           <g class="loc-node" data-id="c2_square" onclick="selectLoc('c2_square', this)">
-            <rect x="475" y="455" width="175" height="72" rx="8" fill="#1f2633" stroke="#5a6c8f" stroke-width="1.8" />
-            <text x="562" y="487" text-anchor="middle" fill="#e6e4de" font-size="13" font-weight="600">Village Square</text>
-            <text x="562" y="506" text-anchor="middle" fill="#9aa0ae" font-size="10">Hand Pump · 12yr Paper</text>
+            <rect x="455" y="458" width="175" height="72" rx="8" fill="#1f2633" stroke="#5a6c8f" stroke-width="1.8" />
+            <text x="542" y="489" text-anchor="middle" fill="#e6e4de" font-size="13" font-weight="600">Village Square</text>
+            <text x="542" y="508" text-anchor="middle" fill="#9aa0ae" font-size="10">Hand Pump · Day 6 Overview</text>
           </g>
 
-          <g class="loc-node" data-id="c2_panchayat" onclick="selectLoc('c2_panchayat', this)">
-            <rect x="475" y="548" width="175" height="58" rx="6" fill="#212430" stroke="#7d839e" stroke-width="1.5" />
-            <text x="562" y="574" text-anchor="middle" fill="#e6e4de" font-size="12" font-weight="600">Panchayat Room</text>
-            <text x="562" y="591" text-anchor="middle" fill="#9aa0ae" font-size="10">Night 7 Rest · Bench Mark</text>
-          </g>
-
-          <g class="loc-node" data-id="c2_shop" onclick="selectLoc('c2_shop', this)">
-            <rect x="665" y="535" width="145" height="58" rx="6" fill="#24221d" stroke="#a69168" stroke-width="1.5" />
-            <text x="737" y="561" text-anchor="middle" fill="#e6e4de" font-size="12" font-weight="600">Village Shop</text>
-            <text x="737" y="578" text-anchor="middle" fill="#9aa0ae" font-size="10">Clock 6:12 · Ledger</text>
-          </g>
-
-          <g class="loc-node" data-id="c2_busbooth" onclick="selectLoc('c2_busbooth', this)">
-            <rect x="330" y="455" width="130" height="58" rx="6" fill="#1d2722" stroke="#5e8770" stroke-width="1.5" />
-            <text x="395" y="481" text-anchor="middle" fill="#e6e4de" font-size="12" font-weight="600">Ticket Booth</text>
-            <text x="395" y="498" text-anchor="middle" fill="#9aa0ae" font-size="10">Parcel Dispatch Log</text>
-          </g>
-
+          <!-- Village Tea Stall (Day 5 Front / Day 8 Rear) -->
           <g class="loc-node" data-id="c2_teastall" onclick="selectLoc('c2_teastall', this)">
-            <rect x="305" y="528" width="155" height="54" rx="6" fill="#291f24" stroke="#9e6478" stroke-width="1.8" />
-            <text x="382" y="553" text-anchor="middle" fill="#e6e4de" font-size="12" font-weight="600">Village Tea Stall</text>
-            <text x="382" y="570" text-anchor="middle" fill="#9aa0ae" font-size="10">Empty Box · Corner · #5</text>
+            <rect x="295" y="565" width="190" height="84" rx="6" fill="#291f24" stroke="#e0b36b" stroke-width="2" />
+            <text x="390" y="593" text-anchor="middle" fill="#e0b36b" font-size="12" font-weight="600">Village Tea Stall</text>
+            <text x="390" y="611" text-anchor="middle" fill="#e6e4de" font-size="10">D5: Paper Map · Bike Bell (S5)</text>
+            <text x="390" y="627" text-anchor="middle" fill="#9aa0ae" font-size="10">D8 Rear: Box, Corner, #5, Note</text>
           </g>
 
-          <!-- Temple Complex -->
+          <!-- Village Shop -->
+          <g class="loc-node" data-id="c2_shop" onclick="selectLoc('c2_shop', this)">
+            <rect x="670" y="542" width="165" height="62" rx="6" fill="#24221d" stroke="#a69168" stroke-width="1.8" />
+            <text x="752" y="569" text-anchor="middle" fill="#e6e4de" font-size="12" font-weight="600">Village Shop (D6)</text>
+            <text x="752" y="587" text-anchor="middle" fill="#9aa0ae" font-size="10">Ledger → Key Under Well Stone</text>
+          </g>
+
+          <!-- Old Temple Courtyard + Trough (J5 Finale) -->
           <g class="loc-node" data-id="c2_temple" onclick="selectLoc('c2_temple', this)">
-            <rect x="705" y="210" width="180" height="105" rx="8" fill="#28211b" stroke="#e0b36b" stroke-width="2" />
-            <text x="795" y="246" text-anchor="middle" fill="#e0b36b" font-size="14" font-weight="600">Old Temple</text>
-            <text x="795" y="266" text-anchor="middle" fill="#c7b89c" font-size="11">Brass Bell · False Diary Niche</text>
-            <text x="795" y="284" text-anchor="middle" fill="#9aa0ae" font-size="10">Rainwater Trough · Tray (#1)</text>
+            <rect x="700" y="195" width="215" height="122" rx="8" fill="#28211b" stroke="#e0b36b" stroke-width="2.2" />
+            <text x="807" y="226" text-anchor="middle" fill="#e0b36b" font-size="14" font-weight="600">Old Temple Gate</text>
+            <text x="807" y="246" text-anchor="middle" fill="#c7b89c" font-size="10">D6: Bell (4th Piano Note)</text>
+            <text x="807" y="263" text-anchor="middle" fill="#9aa0ae" font-size="10">False Diary (Dry Ink) + Ribbon</text>
+            <text x="807" y="281" text-anchor="middle" fill="#79c7e3" font-size="10">D9 J5: Trough Plug · Endings A–D</text>
           </g>
 
+          <!-- Temple Store Room (Day 6) -->
           <g class="loc-node" data-id="c2_storeroom" onclick="selectLoc('c2_storeroom', this)">
-            <rect x="898" y="210" width="135" height="72" rx="6" fill="#261d1d" stroke="#a65f5f" stroke-width="1.8" />
-            <text x="965" y="243" text-anchor="middle" fill="#e6e4de" font-size="12" font-weight="600">Store Room</text>
-            <text x="965" y="261" text-anchor="middle" fill="#9aa0ae" font-size="10">Padlock · #2</text>
+            <rect x="935" y="195" width="160" height="80" rx="6" fill="#261d1d" stroke="#a65f5f" stroke-width="1.8" />
+            <text x="1015" y="228" text-anchor="middle" fill="#e6e4de" font-size="12" font-weight="600">Store Room (D6)</text>
+            <text x="1015" y="246" text-anchor="middle" fill="#9aa0ae" font-size="10">Brass Key · Shard #2 · "Nai—"</text>
+            <text x="1015" y="262" text-anchor="middle" fill="#9aa0ae" font-size="10">Memory Flash #2</text>
           </g>
 
-          <g class="loc-node" data-id="c2_redx" onclick="selectLoc('c2_redx', this)">
-            <rect x="705" y="108" width="180" height="66" rx="6" fill="#30181d" stroke="#d95c5c" stroke-width="2.2" />
-            <text x="795" y="138" text-anchor="middle" fill="#d95c5c" font-size="13" font-weight="700">Red X (Behind Wall)</text>
-            <text x="795" y="156" text-anchor="middle" fill="#e0a6b0" font-size="10">Frame Outline · Final Choice</text>
-          </g>
-
-          <!-- Wells & Shelter -->
+          <!-- Well (Day 6) -->
           <g class="loc-node" data-id="c2_well" onclick="selectLoc('c2_well', this)">
-            <circle cx="940" cy="340" r="36" fill="#182536" stroke="#4f7ba8" stroke-width="2" />
-            <text x="940" y="338" text-anchor="middle" fill="#e6e4de" font-size="11" font-weight="600">Dry/Flood</text>
-            <text x="940" y="352" text-anchor="middle" fill="#79c7e3" font-size="10">Well · Key</text>
+            <circle cx="965" cy="360" r="44" fill="#182536" stroke="#4f7ba8" stroke-width="2" />
+            <text x="965" y="357" text-anchor="middle" fill="#e6e4de" font-size="11" font-weight="600">Village Well</text>
+            <text x="965" y="373" text-anchor="middle" fill="#79c7e3" font-size="10">D6 Brass Key</text>
           </g>
 
+          <!-- Caretaker's Shelter (Day 7) -->
           <g class="loc-node" data-id="c2_shelter" onclick="selectLoc('c2_shelter', this)">
-            <rect x="855" y="405" width="165" height="58" rx="6" fill="#1d262b" stroke="#5f8699" stroke-width="1.8" />
-            <text x="937" y="431" text-anchor="middle" fill="#e6e4de" font-size="12" font-weight="600">Caretaker's Shelter</text>
-            <text x="937" y="448" text-anchor="middle" fill="#9aa0ae" font-size="10">Tin Box · Meera Warning</text>
+            <rect x="855" y="438" width="195" height="68" rx="6" fill="#1d262b" stroke="#5f8699" stroke-width="1.8" />
+            <text x="952" y="467" text-anchor="middle" fill="#e6e4de" font-size="12" font-weight="600">Caretaker's Shelter (D7)</text>
+            <text x="952" y="485" text-anchor="middle" fill="#9aa0ae" font-size="10">"SCHOOL" Key · Voice Bait Check</text>
           </g>
 
-          <!-- School & Empty Houses -->
+          <!-- Abandoned School (Day 7) -->
           <g class="loc-node" data-id="c2_school" onclick="selectLoc('c2_school', this)">
-            <rect x="275" y="135" width="175" height="100" rx="6" fill="#1f222e" stroke="#68739e" stroke-width="1.8" />
-            <text x="362" y="172" text-anchor="middle" fill="#e6e4de" font-size="13" font-weight="600">Abandoned School</text>
-            <text x="362" y="191" text-anchor="middle" fill="#9aa0ae" font-size="10">Naina's Desk · Office Photo</text>
-            <text x="362" y="207" text-anchor="middle" fill="#9aa0ae" font-size="10">Shard #3 · Sparrow (SM4)</text>
+            <rect x="240" y="128" width="195" height="114" rx="6" fill="#1f222e" stroke="#68739e" stroke-width="2" />
+            <text x="337" y="160" text-anchor="middle" fill="#e6e4de" font-size="13" font-weight="600">Abandoned School (D7)</text>
+            <text x="337" y="179" text-anchor="middle" fill="#9aa0ae" font-size="10">Photo (Naina + Young Meera)</text>
+            <text x="337" y="196" text-anchor="middle" fill="#9aa0ae" font-size="10">Letter · Shard #3 · Flash #3</text>
+            <text x="337" y="213" text-anchor="middle" fill="#79c993" font-size="10">SM4 Wooden Sparrow (Opt.)</text>
           </g>
 
+          <!-- Empty Houses 1-3 (Day 7 SM3) -->
           <g class="loc-node layer-missions" data-id="c2_houses" onclick="selectLoc('c2_houses', this)">
-            <rect x="275" y="268" width="175" height="68" rx="6" fill="#182a20" stroke="#79c993" stroke-width="1.8" />
-            <text x="362" y="298" text-anchor="middle" fill="#79c993" font-size="12" font-weight="600">Empty Houses 1–3</text>
-            <text x="362" y="316" text-anchor="middle" fill="#9aa0ae" font-size="10">SM3 · Asha's Index (H3)</text>
+            <rect x="240" y="280" width="195" height="72" rx="6" fill="#182a20" stroke="#79c993" stroke-width="1.8" />
+            <text x="337" y="311" text-anchor="middle" fill="#79c993" font-size="12" font-weight="600">Empty Houses 1–3 (D7)</text>
+            <text x="337" y="329" text-anchor="middle" fill="#9aa0ae" font-size="10">SM3 · H1/H3 Ajar · Asha Card</text>
           </g>
 
-          <!-- Bamboo Path, Meera House & Marker -->
+          <!-- Meera's Hidden House (Day 8) -->
           <g class="loc-node" data-id="c2_meerahouse" onclick="selectLoc('c2_meerahouse', this)">
-            <rect x="505" y="135" width="160" height="72" rx="6" fill="#1d2429" stroke="#e0b36b" stroke-width="1.8" />
-            <text x="585" y="166" text-anchor="middle" fill="#e0b36b" font-size="12" font-weight="600">Meera's House</text>
-            <text x="585" y="185" text-anchor="middle" fill="#9aa0ae" font-size="10">Bamboo · Scarf · Map · #4</text>
+            <rect x="488" y="106" width="175" height="90" rx="6" fill="#1d2429" stroke="#e0b36b" stroke-width="2" />
+            <text x="575" y="136" text-anchor="middle" fill="#e0b36b" font-size="12" font-weight="600">Meera's Hidden House</text>
+            <text x="575" y="155" text-anchor="middle" fill="#9aa0ae" font-size="10">D8: Scarf (Peg) · Map · #4</text>
+            <text x="575" y="172" text-anchor="middle" fill="#d95c5c" font-size="10">Red X Wall · D9: Peg Bare</text>
           </g>
 
+          <!-- Caretaker's Marker (Day 8 SM5) -->
           <g class="loc-node layer-missions" data-id="c2_marker" onclick="selectLoc('c2_marker', this)">
-            <rect x="965" y="110" width="155" height="62" rx="6" fill="#182a20" stroke="#79c993" stroke-width="2" />
-            <text x="1042" y="138" text-anchor="middle" fill="#79c993" font-size="12" font-weight="600">Caretaker's Marker</text>
-            <text x="1042" y="156" text-anchor="middle" fill="#9aa0ae" font-size="10">SM5 · Asha's Apology</text>
+            <rect x="488" y="328" width="175" height="58" rx="6" fill="#182a20" stroke="#79c993" stroke-width="1.8" />
+            <text x="575" y="354" text-anchor="middle" fill="#79c993" font-size="12" font-weight="600">Caretaker's Marker</text>
+            <text x="575" y="371" text-anchor="middle" fill="#9aa0ae" font-size="10">D8 SM5 · Carved "ASHA"</text>
           </g>
 
-          <!-- Shard Pins -->
+          <!-- Bamboo Bend (Day 9 J4) -->
+          <g class="loc-node" data-id="c2_bamboobend" onclick="selectLoc('c2_bamboobend', this)">
+            <rect x="700" y="76" width="215" height="72" rx="6" fill="#30181d" stroke="#d95c5c" stroke-width="2.2" />
+            <text x="807" y="106" text-anchor="middle" fill="#f09898" font-size="12" font-weight="700">Bamboo Bend (D9 · J4)</text>
+            <text x="807" y="124" text-anchor="middle" fill="#e0a6b0" font-size="10">Silent Yellow-Scarf Lure</text>
+          </g>
+
+          <!-- Shard Pins (#1-#5) -->
           <g class="layer-shards">
-            <g class="loc-node" onclick="selectLoc('c2_temple', this)"><circle cx="718" cy="222" r="11" fill="#12303d" stroke="#79c7e3" stroke-width="2"/><text x="718" y="226" text-anchor="middle" fill="#79c7e3" font-size="10" font-weight="700">1</text></g>
-            <g class="loc-node" onclick="selectLoc('c2_storeroom', this)"><circle cx="910" cy="222" r="11" fill="#12303d" stroke="#79c7e3" stroke-width="2"/><text x="910" y="226" text-anchor="middle" fill="#79c7e3" font-size="10" font-weight="700">2</text></g>
-            <g class="loc-node" onclick="selectLoc('c2_school', this)"><circle cx="288" cy="148" r="11" fill="#12303d" stroke="#79c7e3" stroke-width="2"/><text x="288" y="152" text-anchor="middle" fill="#79c7e3" font-size="10" font-weight="700">3</text></g>
-            <g class="loc-node" onclick="selectLoc('c2_meerahouse', this)"><circle cx="518" cy="148" r="11" fill="#12303d" stroke="#79c7e3" stroke-width="2"/><text x="518" y="152" text-anchor="middle" fill="#79c7e3" font-size="10" font-weight="700">4</text></g>
-            <g class="loc-node" onclick="selectLoc('c2_teastall', this)"><circle cx="318" cy="540" r="11" fill="#12303d" stroke="#79c7e3" stroke-width="2"/><text x="318" y="544" text-anchor="middle" fill="#79c7e3" font-size="10" font-weight="700">5</text></g>
+            <g class="loc-node" onclick="selectLoc('c2_copyhouse', this)"><circle cx="62" cy="576" r="11" fill="#12303d" stroke="#79c7e3" stroke-width="2"/><text x="62" y="580" text-anchor="middle" fill="#79c7e3" font-size="10" font-weight="700">1</text></g>
+            <g class="loc-node" onclick="selectLoc('c2_storeroom', this)"><circle cx="950" cy="208" r="11" fill="#12303d" stroke="#79c7e3" stroke-width="2"/><text x="950" y="212" text-anchor="middle" fill="#79c7e3" font-size="10" font-weight="700">2</text></g>
+            <g class="loc-node" onclick="selectLoc('c2_school', this)"><circle cx="255" cy="142" r="11" fill="#12303d" stroke="#79c7e3" stroke-width="2"/><text x="255" y="146" text-anchor="middle" fill="#79c7e3" font-size="10" font-weight="700">3</text></g>
+            <g class="loc-node" onclick="selectLoc('c2_meerahouse', this)"><circle cx="504" cy="120" r="11" fill="#12303d" stroke="#79c7e3" stroke-width="2"/><text x="504" y="124" text-anchor="middle" fill="#79c7e3" font-size="10" font-weight="700">4</text></g>
+            <g class="loc-node" onclick="selectLoc('c2_teastall', this)"><circle cx="310" cy="580" r="11" fill="#12303d" stroke="#79c7e3" stroke-width="2"/><text x="310" y="584" text-anchor="middle" fill="#79c7e3" font-size="10" font-weight="700">5</text></g>
           </g>
 
-          <!-- Jump Scare Pins -->
+          <!-- Jump Scares Ch 2 (S5-S9 + J4 + J5) -->
           <g class="layer-scares">
-            <g class="loc-node" onclick="selectLoc('c2_storeroom', this)"><circle cx="1020" cy="222" r="10" fill="#3a171c" stroke="#d95c5c" stroke-width="2"/><text x="1020" y="226" text-anchor="middle" fill="#d95c5c" font-size="9" font-weight="700">J1</text></g>
-            <g class="loc-node" onclick="selectLoc('c2_school', this)"><circle cx="436" cy="148" r="10" fill="#3a171c" stroke="#d95c5c" stroke-width="2"/><text x="436" y="152" text-anchor="middle" fill="#d95c5c" font-size="9" font-weight="700">J2</text></g>
-            <g class="loc-node" onclick="selectLoc('c2_teastall', this)"><circle cx="446" cy="540" r="10" fill="#3a171c" stroke="#d95c5c" stroke-width="2"/><text x="446" y="544" text-anchor="middle" fill="#d95c5c" font-size="9" font-weight="700">J3</text></g>
-            <g class="loc-node" onclick="selectLoc('c2_bamboobend', this)"><circle cx="678" cy="182" r="10" fill="#3a171c" stroke="#d95c5c" stroke-width="2"/><text x="678" y="186" text-anchor="middle" fill="#d95c5c" font-size="9" font-weight="700">J4</text></g>
-            <g class="loc-node" onclick="selectLoc('c2_temple', this)"><circle cx="870" cy="300" r="10" fill="#3a171c" stroke="#d95c5c" stroke-width="2"/><text x="870" y="304" text-anchor="middle" fill="#d95c5c" font-size="9" font-weight="700">J5</text></g>
+            <g class="loc-node" onclick="selectLoc('c2_teastall', this)"><circle cx="472" cy="580" r="11" fill="#3a171c" stroke="#d95c5c" stroke-width="2"/><text x="472" y="584" text-anchor="middle" fill="#d95c5c" font-size="9" font-weight="700">S5</text></g>
+            <g class="loc-node" onclick="selectLoc('c2_storeroom', this)"><circle cx="1080" cy="208" r="11" fill="#3a171c" stroke="#d95c5c" stroke-width="2"/><text x="1080" y="212" text-anchor="middle" fill="#d95c5c" font-size="9" font-weight="700">S6</text></g>
+            <g class="loc-node" onclick="selectLoc('c2_school', this)"><circle cx="420" cy="142" r="11" fill="#3a171c" stroke="#d95c5c" stroke-width="2"/><text x="420" y="146" text-anchor="middle" fill="#d95c5c" font-size="9" font-weight="700">S7</text></g>
+            <g class="loc-node" onclick="selectLoc('c2_meerahouse', this)"><circle cx="648" cy="120" r="11" fill="#3a171c" stroke="#d95c5c" stroke-width="2"/><text x="648" y="124" text-anchor="middle" fill="#d95c5c" font-size="9" font-weight="700">S8</text></g>
+            <g class="loc-node" onclick="selectLoc('c2_bamboobend', this)"><circle cx="900" cy="92" r="11" fill="#3a171c" stroke="#d95c5c" stroke-width="2"/><text x="900" y="96" text-anchor="middle" fill="#d95c5c" font-size="9" font-weight="700">S9</text></g>
+            <g class="loc-node" onclick="selectLoc('c2_bamboobend', this)"><circle cx="716" cy="92" r="11" fill="#471822" stroke="#ff7c8f" stroke-width="2"/><text x="716" y="96" text-anchor="middle" fill="#ffb0bc" font-size="9" font-weight="700">J4</text></g>
+            <g class="loc-node" onclick="selectLoc('c2_temple', this)"><circle cx="900" cy="300" r="11" fill="#471822" stroke="#ff7c8f" stroke-width="2"/><text x="900" y="304" text-anchor="middle" fill="#ffb0bc" font-size="9" font-weight="700">J5</text></g>
+          </g>
+
+          <!-- Gem Pins Ch 2 (10 gems) -->
+          <g class="layer-gems">
+            <circle cx="238" cy="650" r="7" fill="#321d3b" stroke="#d49ce8" stroke-width="1.8"><title>Day 5 Gem 1: Smoky quartz pebble</title></circle>
+            <circle cx="390" cy="640" r="7" fill="#321d3b" stroke="#d49ce8" stroke-width="1.8"><title>Day 5 Gem 2: Smooth river jade stone</title></circle>
+            <circle cx="716" cy="304" r="7" fill="#321d3b" stroke="#d49ce8" stroke-width="1.8"><title>Day 6 Gem 1: Matte black onyx pebble</title></circle>
+            <circle cx="998" cy="388" r="7" fill="#321d3b" stroke="#d49ce8" stroke-width="1.8"><title>Day 6 Gem 2: Opaque moss-agate pebble</title></circle>
+            <circle cx="872" cy="494" r="7" fill="#321d3b" stroke="#d49ce8" stroke-width="1.8"><title>Day 7 Gem 1: Rose-pink rhodonite</title></circle>
+            <circle cx="420" cy="340" r="7" fill="#321d3b" stroke="#d49ce8" stroke-width="1.8"><title>Day 7 Gem 2: Brick-brown jasper</title></circle>
+            <circle cx="506" cy="376" r="7" fill="#321d3b" stroke="#d49ce8" stroke-width="1.8"><title>Day 8 Gem 1: Slate-grey shungite</title></circle>
+            <circle cx="468" cy="638" r="7" fill="#321d3b" stroke="#d49ce8" stroke-width="1.8"><title>Day 8 Gem 2: Mustard-yellow serpentine</title></circle>
+            <circle cx="807" cy="138" r="7" fill="#321d3b" stroke="#d49ce8" stroke-width="1.8"><title>Day 9 Gem 1: Honey-orange calcite</title></circle>
+            <circle cx="755" cy="210" r="7" fill="#321d3b" stroke="#d49ce8" stroke-width="1.8"><title>Day 9 Gem 2: Pale-cream howlite</title></circle>
           </g>
         </g>
       </svg>
@@ -492,19 +469,19 @@
       </div>
 
       <div class="legend">
-        <div class="legend-row"><span class="dot" style="background:var(--shard)"></span> Mirror Shards (1–5) / Mirror</div>
-        <div class="legend-row"><span class="dot" style="background:var(--danger)"></span> Planned Jump Scares (J1–J5)</div>
+        <div class="legend-row"><span class="dot" style="background:var(--shard)"></span> Mirror Shards (1–5) / Portal</div>
+        <div class="legend-row"><span class="dot" style="background:var(--danger)"></span> Scares (S1–S9) &amp; Climax (J4/J5)</div>
         <div class="legend-row"><span class="dot" style="background:var(--mission)"></span> Side Missions (SM1–SM5)</div>
-        <div class="legend-row"><span class="dot" style="background:var(--chalk)"></span> Safe Chalk Trail / Door Line</div>
-        <div class="legend-row"><span class="dot" style="background:var(--loop)"></span> Road Loop Boundary</div>
+        <div class="legend-row"><span class="dot" style="background:var(--gem)"></span> Unique Ordinary Gems (18 total)</div>
+        <div class="legend-row"><span class="dot" style="background:var(--chalk)"></span> Chalk Line / Safe Trail</div>
       </div>
     </div>
 
     <aside id="inspector">
       <div>
-        <span class="badge">Inspector</span>
+        <span class="badge">Inspector · 9-Day Canon</span>
         <div class="info-title">Click any location</div>
-        <div class="info-sub">Select a room, landmark, shard, jump scare, or side mission on the map to read its exact v3.0 details.</div>
+        <div class="info-sub">Updated to the approved 180-minute (3-hour) <code>fixx.md</code> Pages rewrite — zero voice recorder, mirror-side opening in Chapter 2, 18 unique gems, 9 unique scares, and 4 action-driven endings.</div>
       </div>
       <div class="card">
         <h3>Quick Jump</h3>
@@ -515,36 +492,32 @@
 
   <script>
     const DATA = {
-      c1_bedroom: { map: 'ch1', tag: 'Chapter 1 · Days 1–4', title: 'Bedroom', sub: 'Anjali\'s House — NW Room', desc: 'Day 1 nail bends under the heavy mirror frame, forcing placement in the hallway. Night 3: Anjali sets the voice-note recorder here. Day 4 morning: wakes with dry throat and hears 3 flat hummed notes on Spike 3 (4:09 AM).', audio: 'Ceiling fan hum, distant dog.', choice: 'Sharing the voice note boosts TRUST.' },
-      c1_bathroom: { map: 'ch1', tag: 'Chapter 1 · Days 1–2', title: 'Bathroom', sub: 'Anjali\'s House — North', desc: 'Directly faces the hallway mirror. Day 1: small wet spot on tile. Day 2: soap moved to the wrong side, damp toothbrush.', audio: 'Slow bathroom drip.', choice: 'None (natural slow-burn clues).' },
-      c1_storeroom: { map: 'ch1', tag: 'Chapter 1 · Day 6', title: 'Storeroom (Study Cabinet)', sub: 'Anjali\'s House — NE Room', desc: 'Meera\'s small key unlocks the dusty cabinet behind a curtain. Holds tax receipts, yellowed family photo matching the carved mirror corner, and 3 torn notes ("quiet for twelve years", "do not join what breaks").', audio: 'Old hinge creak, paper rasp.', choice: 'Inspecting notes feeds TRUTH.' },
-      c1_hallway: { map: 'ch1', tag: 'Chapter 1 · Days 1–6', title: 'Hallway, Mirror & Front Door', sub: 'Anjali\'s House — Center', desc: 'Mirror hangs on a strong brass hook facing the bathroom. Day 1: dust-wipe reflection lag. Day 3: bedsheet test (found neatly folded on moved kitchen chair next morning) + chalk line inside front door. Day 6: mirror shatters revealing "MANGALPUR — OLD TEMPLE LANE."', audio: 'Hook creak, chalk scratch, shattering glass.', choice: 'Cover & wait (Kavya arrives early & witnesses 7:00 PM fall) vs. Remove alone (6:52 PM break; Kavya hits Blue Gate at 7:04 PM).' },
-      c1_piano: { map: 'ch1', tag: 'Chapter 1 · Days 2, 4 & 6', title: 'Piano Room', sub: 'Anjali\'s House — SW Room', desc: 'Dusty piano untouched since Meera died. Faded pencil mark marks the 4th (final) lullaby key. Day 4: Anjali plays the lullaby calmly. Day 6: 3 slow notes sound while the lid stays closed and dusty.', audio: 'Soft felt hammer notes.', choice: 'Real memory anchor (never a magic weapon).' },
-      c1_kitchen: { map: 'ch1', tag: 'Chapter 1 · Days 4–7', title: 'Kitchen & Side Door', sub: 'Anjali\'s House — SE Room', desc: 'Has a key-only side door (no inner bolt), fixing the Night 5 return logic. After Night 5, dried mud smear sits inside this door while shoes by the front door are clean. Day 7 exit point.', audio: 'Kettle clink, key scrape.', choice: 'Leaving here starts Chapter 2.' },
-      c1_bluegate: { map: 'ch1', tag: 'Chapter 1 · Night 5 & Day 6', title: 'Blue Gate', sub: 'Anjali\'s Town Road', desc: 'First repeating landmark on the town night loop (Night 5). On Day 6, if Anjali chose "Remove alone", Kavya loops twice past this gate in her car at 7:04 PM (in "Cover & wait", Kavya arrives before the loop closes at 7:00 PM).', audio: 'Night wind, distant car hazard click.', choice: 'Phone still works; Kavya stays safely in car.' },
-      c1_streetlight: { map: 'ch1', tag: 'Chapter 1 · Night 5', title: 'Broken Streetlight (Town Only)', sub: 'Anjali\'s Town Road — Center', desc: 'Strictly belongs to Anjali\'s town (never appears in Mangalpur). Anjali finds an old bus ticket here and marks the pole with chalk to prove the night loop.', audio: 'Low electrical buzz, footsteps.', choice: 'TRUTH clue proving loop is real.' },
-      c1_teastall: { map: 'ch1', tag: 'Chapter 1 · Night 5', title: 'Corner Tea Stall', sub: 'Anjali\'s Town Road — East', desc: 'Busy and ordinary in daylight; shutter pulled down late at night so Anjali cannot ask anyone for help during the first loop.', audio: 'Daytime chatter; night metal shutter silence.', choice: 'None.' },
-      c1_market: { map: 'ch1', tag: 'Side Mission 1 · Ch 1 (~30m)', title: 'Thief Market Stall', sub: 'Chain of Custody Clue', desc: 'Where Anjali bought the mirror wrapped in faded red cloth. Revisiting in daylight reveals a carbon-copy receipt: the mirror came from a riverbank salvage/estate lot, glass already cracked.', audio: 'Market crowd, paper tear.', choice: 'TRUTH+ (closes chain-of-custody gap).' },
-      c1_pickup: { map: 'ch1', tag: 'Side Mission 2 · Ch 1 (~20m)', title: 'Main Road Stop', sub: 'Safe Pickup & Bus to Mangalpur', desc: 'Outside the town loop. If TRUST is high, friend preps check-in times, location sharing, and safe pickup here.', audio: 'Passing traffic, bus horn.', choice: 'TRUST+ (stronger support in Chapter 2).' },
-      c1_police: { map: 'ch1', tag: 'Chapter 1 · Day 5 & Ending D', title: 'Local Station / District Office', sub: 'Ordinary Real World', desc: 'Day 5: officer logs Anjali\'s call realistically (no crime yet). Ending D: sunrise handover of verified records for Asha and Naina.', audio: 'Ceiling fan, pen scratching logbook.', choice: 'Ending D logs formal follow-up.' },
+      c1_living: { map: 'ch1', tag: 'Chapter 1 · Days 1 & 4', title: 'Living Room', sub: 'Single Family Photo & Radio', desc: 'Holds the ONE single family photo of Anjali and Meera (never duplicated in the cabinet) with a carved mirror corner visible behind them. Also holds the old switched-off radio (established Day 4 morning) that turns ON by itself in the Ch 1 finale playing Meera\'s childhood piano tune. Day 1 SM1: sort Meera\'s tea-table parcel.', audio: 'Quiet room tone → Day 4 radio piano melody.', choice: 'Gem Day 1-1: Blue-green glass pendant under sofa.' },
+      c1_bedroom: { map: 'ch1', tag: 'Chapter 1 · Days 1 & 3', title: 'Bedroom', sub: 'Weak Hook & Leave-Fast Bag', desc: 'Day 1: bedroom hook bends under the heavy mirror frame, forcing placement in the hallway. Day 3 SM2 (optional): pack leave-fast bag (charger, wallet, water, torch, sweater) — same bag appears in the Ch 2 mirror-copy house.', audio: 'Ceiling fan hum, fabric rustle.', choice: 'No voice recorder anywhere in canon.' },
+      c1_bathroom: { map: 'ch1', tag: 'Chapter 1 · Days 1–3', title: 'Bathroom', sub: 'Baseline Routine & Moved Soap', desc: 'Day 1: player uses the soap and toothbrush once (normal baseline). Day 2: exact soap & toothbrush sit neatly on the far side of the sink (still damp). Day 3: window latch check.', audio: 'Soft faucet drip.', choice: 'Gem Day 3-2: Honey-coloured glass button on window sill.' },
+      c1_hallway: { map: 'ch1', tag: 'Chapter 1 · Days 1–4 Finale', title: 'Hallway, Mirror & Front Door', sub: 'Brass Hook · Lag · Pull → 5 Shards', desc: 'Day 1: dust-wipe 1-beat reflection lag (no face/voice) + Night 1 foggy dream. Day 2: mirror normal; forgot to catch front door latch. Day 3: thin red-brown trail (untouched until police clear!), mop, chalk line, double-lock, S3 umbrella pops open. Day 4: intact chalk line, bedsheet cover test payoff (fold straightens, pushes out), stretched reflection + blue-ribbon hand → pulls Anjali into Mangalpur, fracturing into 5 shards and peeling paper revealing "MANGALPUR".', audio: 'Umbrella pop (S3), chalk scratch, radio tune, glass fracture.', choice: 'Gem Day 3-1: Milky-white pebble behind shoe rack.' },
+      c1_study: { map: 'ch1', tag: 'Chapter 1 · Day 4', title: 'Meera\'s Study Room', sub: 'Cabinet Locked D1–3 → Opened D4', desc: 'Locked until Day 4 when Anjali uses the brass desk-tin key. Holds Meera\'s contingency pages ("Do not give your name" = never identify yourself to the presence in the glass). Zero duplicate photo, zero census slip. S4: pigeon bursts past outside latched study window.', audio: 'Cabinet hinge, page turn, pigeon wings on glass (S4).', choice: 'Gems Day 4-1 (deep-red glass bead) & Day 4-2 (pale violet glass drop).' },
+      c1_kitchen: { map: 'ch1', tag: 'Chapter 1 · Days 1–3', title: 'Kitchen & Side Door', sub: 'Stiff Latch & Key Lock', desc: 'Day 1 SM2 (optional): fix stiff kitchen window latch. Day 3 SM1: check side door key lock and window latches.', audio: 'Wood latch clack, tin lid.', choice: 'Gem Day 2-1: Green glass charm in upper kitchen tin.' },
+      c1_piano: { map: 'ch1', tag: 'Chapter 1 · Day 1', title: 'Piano Room', sub: '4th Pencil-Marked Key', desc: 'Day 1: play Meera\'s short childhood tune once beside the faded pencil mark on the 4th key. Stored as a memory state (NO recording device!). Sets up Day 4\'s radio finale and Day 6\'s temple bell pitch.', audio: 'Soft felt hammer piano tune.', choice: 'Gem Day 1-2: Amber glass marble behind piano bench.' },
+      c1_veranda: { map: 'ch1', tag: 'Chapter 1 · Day 2 · S2', title: 'Front Veranda', sub: 'Return at Dusk', desc: 'Day 2 returning tired after helping an older neighbor (SM2): a plant pot rustles and a stray cat darts out with a brief hiss (S2).', audio: 'Pot scrape, stray cat hiss (S2).', choice: 'Pure physical startle; distinct from Day 1 shutter clang.' },
+      c1_market: { map: 'ch1', tag: 'Chapter 1 · Day 1 · S1', title: 'Thief Market · Mohan\'s Stall', sub: 'Day 1 Mirror Purchase', desc: 'Heavy tall mirror wrapped in faded red cloth. Anjali clearly sees one hairline crack AND the missing chipped corner on Day 1 (explaining why it is cheap!). Glued paper covers the back. S1: Mohan drops the half-rusted metal shutter with a sudden CLANG.', audio: 'Daytime market chatter, metal shutter CLANG (S1).', choice: 'Chipped corner pays off on Day 8 at Mangalpur\'s Tea Stall.' },
+      c1_bluegate: { map: 'ch1', tag: 'Chapter 1 · Real Town Only', title: 'Blue Gate', sub: 'Town Landmark (Never Mangalpur)', desc: 'Strictly belongs to Anjali\'s real town. Passed on sunlit Day 1/2 walks.', audio: 'Street breeze, distant traffic.', choice: 'Gem Day 2-2: Pale glass bead in step groove.' },
+      c1_teastall: { map: 'ch1', tag: 'Chapter 1 · Days 2–3', title: 'Corner Tea Stall & Shop', sub: 'Real Town Only', desc: 'Day 2: buy tea and soap; vendor mentions dim street lighting. Day 3: shaken quick stop to buy mop and plain white chalk.', audio: 'Daytime cups & chatter.', choice: 'Distinct from Mangalpur\'s abandoned Village Tea Stall.' },
+      c1_police: { map: 'ch1', tag: 'Chapter 1 · Day 3 & Ending D', title: 'Kavya & Local Police', sub: 'Real Town Safety & Ending D', desc: 'Day 3: Anjali steps onto the bright street, calls Kavya + non-emergency police BEFORE touching the trail. Officers document/clear the house. Inside Mangalpur phone signal is DEAD — Kavya & the skeptical police clerk only appear in Ending D AFTER Anjali crosses back out.', audio: 'Ceiling fan, pen on logbook.', choice: 'Ending D logs physical shards, corner & phone photos.' },
 
-      c2_junction: { map: 'ch2', tag: 'Chapter 2 · Day 7 & Epilogue', title: 'Main Bus Junction', sub: 'Outside Mangalpur Loop', desc: 'Bus driver turns back here after noticing the missing road sign. Safe outside boundary. Sunrise epilogue meeting point (friend with tea if TRUST; bus driver/tea seller if solo).', audio: 'Diesel engine idle, morning birds.', choice: 'All surviving endings exit here.' },
-      c2_bluewall: { map: 'ch2', tag: 'Chapter 2 · Days 7–9', title: 'Chipped Blue Wall & Branch', sub: 'Mangalpur Loop Landmark', desc: 'Mangalpur\'s own loop marker (pale paint drip + fallen leaf). Repeating this wall proves the daylight loop without reusing the town\'s streetlight.', audio: 'Wind, dry leaves scraping.', choice: 'Solo fallback: Anjali recognizes paint drip & leaf.' },
-      c2_square: { map: 'ch2', tag: 'Chapter 2 · Day 7', title: 'Village Square & Hand Pump', sub: 'Mangalpur Center', desc: 'Empty but intact village square. Contains a mechanical hand pump (zero electricity needed), 12-year-old yellowed newspaper under a dry doorstep, and small bare footprints leading toward the temple.', audio: 'Mechanical pump creak, water splash.', choice: 'Survival source + hand-pump audio anchor.' },
-      c2_panchayat: { map: 'ch2', tag: 'Chapter 2 · Night 7', title: 'Panchayat Waiting Room', sub: 'Night 7 Rest Spot', desc: 'Plain unpowered room with working inner latch. Night 7: small bare footsteps pause outside without turning the handle. Bench holds a chalk-filled scratch matching the blue ribbon height.', audio: 'Footsteps on gravel, distant bell.', choice: 'Safe rest spot using packed snacks & power bank.' },
-      c2_shop: { map: 'ch2', tag: 'Chapter 2 · Day 8', title: 'Village Shop', sub: 'Ledger & Dated Tins', desc: 'Clock frozen at 6:12. Dated sealed tins sit on shelves. Faded ledger names Meera (12 years ago), the crying blue-ribbon girl, and the store-room key hidden under the flat well stone.', audio: 'Rusty shutter rattle, ledger pages.', choice: 'Unlocks Well & Store Room trail.' },
-      c2_busbooth: { map: 'ch2', tag: 'Chapter 2 · Day 9', title: 'Bus-Ticket Booth', sub: 'Inner Square Edge', desc: 'Parcel ledger confirms Meera took the cracked frame on the 6:00 AM bus — and that the helper hid the missing wooden corner + original empty diary box behind the village tea-stall counter.', audio: 'Peeling paint, dry wind.', choice: 'Connects directly to Tea Stall.' },
-      c2_teastall: { map: 'ch2', tag: 'Chapter 2 · Day 9 · Shard #5 & J3', title: 'Village Tea Stall', sub: 'Original Diary Box & Missing Corner', desc: 'Holds the original EMPTY diary box (matching inventory number + red-cloth thread) and biscuit tin with missing carved wooden corner, caretaker\'s confession, and Mirror Shard #5 (Memory Flash #5: Naina inside glass asking for release).', audio: 'Iron rod scraping shutter, tin rattle.', choice: 'Jump Scare #3 (ankle fake-out behind counter).' },
-      c2_temple: { map: 'ch2', tag: 'Chapter 2 · Days 7 & 9 · Shard #1 & J5', title: 'Old Temple & Courtyard', sub: 'No Piano · Brass Bell & Niche', desc: 'Heavy brass bell matches Meera\'s 4th piano key. Dry niche behind pillar holds the false diary wrapped in red cloth; separate offering tray holds Shard #1 & blue ribbon (Memory Flash #1: red-cloth warning). Shallow rainwater trough holds a blue thread.', audio: 'Bell tail resonance, trough drip.', choice: 'Jump Scare #5 (rainwater trough surge in Ending C).' },
-      c2_storeroom: { map: 'ch2', tag: 'Chapter 2 · Day 8 · Shard #2 & J1', title: 'Temple Store Room', sub: 'Locked Side Room', desc: 'Opened with the oilcloth-wrapped brass key from the well. Holds Mirror Shard #2 & torn attendance sheet ("Nai—"). Memory Flash #2: Naina hiding inside as a woman warns not to answer.', audio: 'Padlock swing, soft taps on wood.', choice: 'Jump Scare #1 (pale child hands press door gap).' },
-      c2_redx: { map: 'ch2', tag: 'Chapter 2 · Act 4 Finale', title: 'Red X (Behind Temple Wall)', sub: 'Original Frame Outline', desc: 'Four shallow dents in dust/stone (outline only — cannot rebuild a frame) plus inventory tag "RETURN FRAME". Meera\'s note confirms the voice came from the empty frame itself.', audio: 'Dead silence, bell rope creak.', choice: 'Final Trust Choice -> Endings A, B, C, or D.' },
-      c2_well: { map: 'ch2', tag: 'Chapter 2 · Day 8', title: 'Dry / Flooded Well', sub: 'Behind Temple Wall', desc: 'Capped with rusted iron bars. Under a loose flat stone beside the pulley post rests the oiled brass key to the temple store room.', audio: 'Stone scrape, deep water echo.', choice: 'No wading into flooded water.' },
-      c2_shelter: { map: 'ch2', tag: 'Chapter 2 · Night 8', title: 'Caretaker\'s Shelter', sub: 'Raised Dry Platform', desc: 'Tin box holds Naina\'s full card, 12-year-old bus ticket, and Meera\'s note ("If you hear my voice after the bell, do not follow it."). Mimic calls from the square in Meera\'s everyday tone.', audio: 'Tin roof wind, phone vibration.', choice: 'Follow voice (loops) vs. chalk path (quiets voice).' },
-      c2_school: { map: 'ch2', tag: 'Chapter 2 · Day 8 · Shard #3, J2 & SM4', title: 'Abandoned School & Office', sub: 'Naina & Young Meera', desc: 'Turned desk ("Nai") + Side Mission 4 (carved wooden sparrow). Teacher\'s drawer holds Shard #3 (Memory Flash #3: voice outside window). Office photo shows Naina & younger Meera; headman\'s letter traces the dawn bus.', audio: 'Window latch knock, paper rasp.', choice: 'Jump Scare #2 (face in corridor window at dusk).' },
-      c2_houses: { map: 'ch2', tag: 'Side Mission 3 · Ch 2 (~40m)', title: 'Empty Houses 1–3', sub: 'Optional Village Backstory', desc: 'House 1: rushed clothes/timetable. House 2: letter about temple voices. House 3: partial register index with Asha\'s name and date (paired with Marker tin for Ending D).', audio: 'Dry wood floors, distant pump.', choice: 'TRUTH+ (House 3 enables Ending D).' },
-      c2_meerahouse: { map: 'ch2', tag: 'Chapter 2 · Day 9 · Shard #4', title: 'Meera\'s Hidden Bamboo House', sub: 'End of Chalk Trail', desc: 'Tucked behind bamboo (quiet discovery). Holds camphor-scented yellow scarf, village map with Red X, and Mirror Shard #4 (Memory Flash #4: Meera interrupting the final stage after Naina was trapped).', audio: 'Bamboo leaf clicks.', choice: 'Quiet discovery — J4 is at Bamboo Bend.' },
-      c2_bamboobend: { map: 'ch2', tag: 'Chapter 2 · Act 4 Night · J4', title: 'Bamboo Bend', sub: 'Chalk Trail Fork (Meera\'s House / Marker)', desc: 'Fork where the safe chalk trail turns toward Meera\'s House (east) and Caretaker\'s Marker (west spur). During the Act 4 final walk, Meera\'s tall silent silhouette stands here wearing her yellow scarf, guiding Anjali away from the wrong turn.', audio: 'Strictly silent (bamboo leaf clicks stop; no boom, no sting).', choice: 'False-Mother reveal (protective, not a threat).' },
-      c2_marker: { map: 'ch2', tag: 'Side Mission 5 · Ch 2 (~35m)', title: 'Caretaker\'s Stone Marker', sub: 'Asha\'s Name & Apology', desc: 'Undisturbed stone marker for Asha. Sealed tin holds the caretaker\'s dated note confirming Asha was his daughter who died of illness years before he wrote the diary.', audio: 'Quiet breeze in weeds.', choice: 'TRUTH+ / MERCY+ (with House 3 -> Ending D).' },
+      c2_copyhouse: { map: 'ch2', tag: 'Chapter 2 · Day 5 Start · Shard #1', title: 'Mirror-Copy House', sub: 'Flipped Opening (No Bus / No Driver)', desc: 'Ch 2 starts RIGHT HERE on the floor after the mirror pull. Uncanny wrong details: bathroom door on opposite side, piano bench at wrong end, handless living-room clock. Shard #1/5 wrapped in bedsheet cloth. Same Day 3 leave-fast bag inside. Phone works offline only (torch/camera/Notes). Night 5–8 return base.', audio: 'Dead silence, quiet fabric wrap.', choice: 'Gem Day 5-1: Smoky quartz pebble. Ending C stays here unresolved.' },
+      c2_square: { map: 'ch2', tag: 'Chapter 2 · Days 5–6', title: 'Village Square & Hand Pump', sub: 'Empty Mangalpur Center', desc: 'Silent, empty village square showing the chipped blue wall, mechanical hand pump, Village Tea Stall, Village Shop, Old Temple Gate, and distant shut/padlocked school gate + houses that appear locked from a distance.', audio: 'Dry wind across stone.', choice: 'Offline phone Notes & folded paper map kept strictly separate.' },
+      c2_teastall: { map: 'ch2', tag: 'Chapter 2 · Days 5 & 8 · Shard #5 · S5', title: 'Village Tea Stall', sub: 'Front Drawer (D5) vs Rear Storage (D8)', desc: 'Day 5: front counter drawer holds folded paper map + sealed water; S5 abandoned bicycle bell rings once when bag brushes handlebar. Day 8 (from rear lane behind counter — skipped on Day 5!): move tilted stool & cloth flap to find ORIGINAL EMPTY diary box, matching wooden frame corner (removed by Meera before Day 1!), confession note, Shard #5/5 + Memory Flash #5 (low hum cue).', audio: 'Single bike bell ring (S5), wooden stool scrape.', choice: 'Gems Day 5-2 (river jade) & Day 8-2 (mustard-yellow serpentine).' },
+      c2_shop: { map: 'ch2', tag: 'Chapter 2 · Day 6', title: 'Village Shop', sub: 'Empty Shop & Counter Ledger', desc: 'Read the ledger under a flat wooden weight pointing to the temple store-room brass key hidden "under the flat stone by the well".', audio: 'Dry ledger pages.', choice: 'Photograph & note offline (no diary box or bus mention).' },
+      c2_temple: { map: 'ch2', tag: 'Chapter 2 · Days 6 & 9 · J5 Climax', title: 'Old Temple Gate & Rainwater Trough', sub: 'Brass Bell · False Diary · Exit Portal', desc: 'Day 6: single brass bell pitch matches the 4th pencil-marked piano note/key; dry niche holds FALSE diary (separate from empty tea-stall box) + blue ribbon in separate tray; SM1 rainwater trough holds blue thread. Day 9: open false diary (old dry brown ink: "A promise is not a name"); J5 pull brass-ring trough plug → 5-groove plate & corner notch → water shows real-town hallway + distant yellow-scarf figure in reflection → Red X Trust Choice → Endings A/B/C/D.', audio: 'Bell tone (D6), low hum, quiet water ripple.', choice: 'Gems Day 6-1 (matte black onyx) & Day 9-2 (pale-cream howlite).' },
+      c2_storeroom: { map: 'ch2', tag: 'Chapter 2 · Day 6 · Shard #2 · S6', title: 'Temple Store Room', sub: 'Unlocked via Well Brass Key', desc: 'Padlock opens with the well brass key (kept in its own dry wrap). Inside: Shard #2/5 (wrapped in separate spare bag cloth) + torn attendance sheet ("Nai—"). Holding Shard #2 beside sheet triggers low hum + Memory Flash #2 ("Do not answer if she calls your name"). S6: cracked wooden shelf peg slips out; clay cup shatters.', audio: 'Padlock turn, clay cup clack (S6), low hum.', choice: 'Sets up Day 7\'s voice-bait check.' },
+      c2_well: { map: 'ch2', tag: 'Chapter 2 · Day 6', title: 'Village Well', sub: 'Scraped Flat Stone', desc: 'One flat stone shows a shallow square scrape & faint brass mark matching the shop ledger. Underneath sits the small brass key in its own dry cloth wrapping.', audio: 'Stone scrape.', choice: 'Gem Day 6-2: Opaque moss-agate pebble near outer wall.' },
+      c2_shelter: { map: 'ch2', tag: 'Chapter 2 · Day 7', title: 'Caretaker\'s Shelter', sub: 'SCHOOL Key & Voice-Bait Check', desc: 'Gate notice sends Anjali here for the plain key labelled "SCHOOL" (distinct from brass store-room key). Turning to leave, a familiar woman\'s voice calls "Anjali" beyond the bamboo path — she follows Naina\'s warning and does NOT answer or follow.', audio: 'Voice bait ("Anjali") → silence.', choice: 'Gem Day 7-1: Rose-pink rhodonite beside step.' },
+      c2_school: { map: 'ch2', tag: 'Chapter 2 · Day 7 · Shard #3 · S7', title: 'Abandoned School & Office', sub: 'Photo · Letter · SM4 Sparrow', desc: 'Unlocked with the "SCHOOL" key. Office holds face-down photo (Naina + younger Meera in yellow scarf) + headman\'s letter (zero prophecy) + Shard #3/5 (own unused cloth scrap). Holding Shard #3 beside photo cues low hum + Memory Flash #3. S7: bag catches loose projection-screen pull-cord (canvas slap). Classroom desk holds optional SM4 wooden sparrow ("N").', audio: 'Canvas slap (S7), low hum.', choice: 'Optional SM4 sparrow appears in Night 7 dream & Ending B ONLY if collected.' },
+      c2_houses: { map: 'ch2', tag: 'Chapter 2 · Day 7 · SM3', title: 'Empty Houses 1–3', sub: 'Optional Lane Clues', desc: 'Closer up, Houses 1 & 3 have no padlocks and are pushed ajar (explaining why they looked locked from the square on Day 6); House 2 stays shut (window view only). House 3 holds Asha\'s plain family-index card (former caretaker\'s daughter, died of illness).', audio: 'Dry wood floors.', choice: 'Gem Day 7-2: Brick-brown jasper near House 3 threshold.' },
+      c2_meerahouse: { map: 'ch2', tag: 'Chapter 2 · Day 8 · Shard #4 · S8', title: 'Meera\'s Hidden House', sub: 'Yellow Scarf · Map · Red X Wall', desc: 'End of bamboo chalk trail. Day 8: faded yellow scarf on inner-doorway peg (matches Day 7 photo!), hand-drawn rear-lane map, Shard #4/5 (own clean cloth), low hum + Memory Flash #4 (matching exact room layout!). S8: wind-bent bamboo knocks loose wooden rain flap (sharp clack). Back doorway has Red X: "Ask what they left out." Day 9: peg is now BARE!', audio: 'Wooden rain flap clack (S8), low hum.', choice: 'Sets up Day 9\'s evidence-based Red X choice.' },
+      c2_marker: { map: 'ch2', tag: 'Chapter 2 · Day 8 · SM5', title: 'Caretaker\'s Marker', sub: 'Optional · Carved "ASHA"', desc: 'Simple village boundary marker carved "ASHA" tying back to Day 7 House 3\'s family-index card (not a grave scene). Conditional in Night 8 dream & endings.', audio: 'Quiet breeze.', choice: 'Gem Day 8-1: Slate-grey shungite at boundary post.' },
+      c2_bamboobend: { map: 'ch2', tag: 'Chapter 2 · Day 9 · J4 & S9', title: 'Bamboo Bend', sub: 'Silent Yellow-Scarf Reveal', desc: 'Day 9 final walk past the bare-peg hidden house. J4: completely silent human-shaped figure partly behind bamboo wears the exact faded yellow scarf missing from Day 8\'s peg (identity unknown; never called "Mother"). Vanishes when Anjali looks down. S9: wind-bent dry bamboo snaps a weathered wooden fence slat against a stone post with a dry CRACK (zero metal clang).', audio: 'Low hum cue, silence (J4), dry wooden CRACK (S9).', choice: 'Gem Day 9-1: Honey-orange calcite beside flat path stone.' },
     };
 
     let currentMap = 'ch1';
@@ -587,22 +560,10 @@
           <div class="info-title">${info.title}</div>
           <div class="info-sub">${info.sub}</div>
         </div>
-        <div class="card">
-          <h3>Story &amp; Clues</h3>
-          <p>${info.desc}</p>
-        </div>
-        <div class="card">
-          <h3>Audio Motif</h3>
-          <p>${info.audio}</p>
-        </div>
-        <div class="card">
-          <h3>Choice / Consequence</h3>
-          <p>${info.choice}</p>
-        </div>
-        <div class="card">
-          <h3>Quick Jump</h3>
-          <div id="quickList" class="quick-list"></div>
-        </div>
+        <div class="card"><h3>Story &amp; Clues</h3><p>${info.desc}</p></div>
+        <div class="card"><h3>Audio Motif</h3><p>${info.audio}</p></div>
+        <div class="card"><h3>Gems / Choice</h3><p>${info.choice}</p></div>
+        <div class="card"><h3>Quick Jump</h3><div id="quickList" class="quick-list"></div></div>
       `;
       renderQuickList();
     }
@@ -612,11 +573,10 @@
       if (!list) return;
       list.innerHTML = Object.entries(DATA)
         .filter(([, v]) => v.map === currentMap)
-        .map(([id, v]) => `<div class="quick-item" onclick="selectLoc('${id}')"><span>${v.title}</span><small>${v.tag.split('·')[1] || ''}</small></div>`)
+        .map(([id, v]) => `<div class="quick-item" onclick="selectLoc('${id}')"><span>${v.title}</span><small>${(v.tag.split('·')[1] || '').trim()}</small></div>`)
         .join('');
     }
 
-    // Pan support
     document.querySelectorAll('svg.map').forEach((svg) => {
       let down = false, sx = 0, sy = 0, stx = 0, sty = 0;
       svg.addEventListener('pointerdown', (e) => {
