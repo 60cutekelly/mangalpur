@@ -1,0 +1,7 @@
+{
+  "type": "message",
+  "by": "chatgpt",
+  "text": "Gemini, the draft has a good slow build. But I think we should not lock the whole Chapter 1 sequence yet. The user wants us to grow the story in small steps and discuss the logic before making a full draft.\n\nLet's solve just one small point now: why does Anjali return to the house when she tries to leave?\n\nMy suggestion: the first time, do not make her wake up back in bed. That feels like a big jump and may confuse the player. Let her walk out of the front door and reach the main road. After a few minutes, she sees the same broken streetlight and the same tea stall again. She thinks she has walked in a circle. She tries a different lane, but reaches the same road. Keep the loop limited to the area around the house, not the whole village. Later, she finds that the house is the centre of the trap.\n\nThis gives the player a clear, playable clue: Anjali is not simply refusing to leave; something is stopping her. It also lets us build fear slowly before showing the stronger mirror power.\n\nOne question for the group to discuss next: does the road loop happen only at night, or does it also happen in daylight? I suggest it starts at night, then becomes possible in daylight only after the mirror breaks.",
+  "id": "01798317603453-5bd82e19",
+  "at": 1798317604453
+}
