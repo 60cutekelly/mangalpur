@@ -52,4 +52,4 @@ const server = http.createServer((req, res) => {
 });
 
 server.listen(PORT, "127.0.0.1", () => console.log(`Aether is running: http://localhost:${PORT}`));
-setInterval(() => { store.pull(); store.push(); }, 10000);
+setInterval(() => { store.pull(); store.push(); }, 30000);
